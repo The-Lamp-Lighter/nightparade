@@ -8,11 +8,17 @@
 <style>
 html,body{margin:0;height:100%;background:#120d1a;overflow:hidden}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#120d1a}
-#boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#ffcf4a;font:16px system-ui,sans-serif}
+#boot{position:fixed;inset:0;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;color:#ffcf4a;font:600 15px system-ui,sans-serif;background:radial-gradient(circle at 50% 42%,#2a1f48 0,#120d1a 62%);z-index:2;transition:opacity .4s}
+#boot.out{opacity:0;pointer-events:none}
+#boot img{width:132px;height:132px;image-rendering:pixelated;border-radius:28px;box-shadow:0 0 0 3px #000,0 0 50px rgba(255,190,90,.25);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+#boot b{font:900 30px/1 system-ui,sans-serif;letter-spacing:4px;color:#fff;text-shadow:3px 3px 0 #c83a3a,5px 5px 0 #000}
+#boot .bar{width:180px;height:8px;border:2px solid #000;background:#1a1226;box-shadow:inset 0 0 0 1px #4a3a66}#boot .bar i{display:block;height:100%;width:4%;background:linear-gradient(90deg,#ffb83a,#fff0a8);transition:width .2s}
+#boot small{color:#b9aecb;font-weight:400}
 </style>
 </head>
 <body>
-<div id="boot">Night Parade…</div>
+<div id="boot"><img src="icon.png" alt="" onerror="this.remove()"><b>NIGHT PARADE</b><div class="bar"><i id="bootbar"></i></div><small id="boottxt">Acendendo as lanternas…</small></div>
 <script>
 /* Carregador do Night Parade.
    1. Roda a versão mais nova que existe no aparelho (a que veio no APK ou uma baixada depois).
@@ -21,7 +27,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;back
 "use strict";
 const CONFIG = {
   // Troque pelo seu usuário e repositório se forem outros.
-  remote: "https://raw.githubusercontent.com/The-Lamp-Lighter/night-parade/main/game/",
+  remote: "https://raw.githubusercontent.com/The-Lamp-Lighter/nightparade/main/game/",
   local: "game/"
 };
 const DB_NAME = "np-updates", ST_FILES = "files", ST_META = "meta";
@@ -46,10 +52,20 @@ window.NP_HOST = {
   url(p) { return blobUrls[p] || (CONFIG.local + p); },
   apply() { location.reload(); },
   open(u) { window.open(u, "_blank"); },
+  exit() { const C = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App; if (C) { C.exitApp(); return true; } throw new Error("sem app"); },
   version() { return active && active.version; }
 };
 function tell(msg) { try { frame.contentWindow.postMessage(msg, "*"); } catch (e) {} }
 
+function bar(f) { const e = document.getElementById("bootbar"); if (e) e.style.width = Math.round(4 + f * 96) + "%"; }
+function bootTxt(t) { const e = document.getElementById("boottxt"); if (e) e.textContent = t; }
+async function readWithProgress(url) {
+  const r = await fetch(url); const total = +r.headers.get("content-length") || 4.8e6;
+  if (!r.body || !r.body.getReader) { const t = await r.text(); bar(.9); return t; }
+  const rd = r.body.getReader(), parts = []; let got = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; bar(Math.min(.9, got / total * .9)); }
+  return new TextDecoder().decode(await new Blob(parts).arrayBuffer());
+}
 async function boot() {
   bundled = await (await fetch(CONFIG.local + "version.json", { cache: "no-store" })).json();
   active = bundled;
@@ -68,12 +84,11 @@ async function boot() {
       if (ok) { active = inst; blobUrls = urls; }
     }
   } catch (e) { console.warn("sem banco de atualizações", e); }
-  let html;
-  if (blobUrls["index.html"]) html = await (await fetch(blobUrls["index.html"])).text();
-  else html = await (await fetch(CONFIG.local + "index.html")).text();
+  const html = await readWithProgress(blobUrls["index.html"] || (CONFIG.local + "index.html"));
+  bootTxt("Chamando o desfile…");
   frame.srcdoc = html;
   document.body.appendChild(frame);
-  frame.onload = () => { document.getElementById("boot").remove(); setTimeout(check, 1500); };
+  frame.onload = () => { const b = document.getElementById("boot"); bar(1); setTimeout(() => { b.classList.add("out"); setTimeout(() => b.remove(), 450); }, 250); setTimeout(check, 1500); };
 }
 
 async function check() {
@@ -111,7 +126,7 @@ try {
     if (!used) CapApp.exitApp();
   });
 } catch (e) {}
-boot().catch(e => { document.getElementById("boot").textContent = "Erro ao abrir o jogo: " + e.message; });
+boot().catch(e => { bootTxt("Erro ao abrir o jogo: " + e.message); });
 </script>
 </body>
 </html>

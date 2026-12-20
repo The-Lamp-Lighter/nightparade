@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#120d1a">
+<title>Night Parade</title>
+<style>
+html,body{margin:0;height:100%;background:#120d1a;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#120d1a}
+#boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#ffcf4a;font:16px system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div id="boot">Night Parade…</div>
+<script>
+/* Carregador do Night Parade.
+   1. Roda a versão mais nova que existe no aparelho (a que veio no APK ou uma baixada depois).
+   2. Com internet, consulta o version.json do repositório no GitHub.
+   3. Se houver versão nova, baixa só os arquivos que mudaram e avisa o jogo; ela entra ao reiniciar. */
+"use strict";
+const CONFIG = {
+  // Troque pelo seu usuário e repositório se forem outros.
+  remote: "https://raw.githubusercontent.com/The-Lamp-Lighter/night-parade/main/game/",
+  local: "game/"
+};
+const DB_NAME = "np-updates", ST_FILES = "files", ST_META = "meta";
+function idb() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open(DB_NAME, 1);
+    r.onupgradeneeded = () => { const d = r.result; d.createObjectStore(ST_FILES); d.createObjectStore(ST_META); };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+}
+function tx(db, store, mode, fn) {
+  return new Promise((res, rej) => { const t = db.transaction(store, mode), s = t.objectStore(store); const q = fn(s); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); });
+}
+const get = (db, st, k) => tx(db, st, "readonly", s => s.get(k));
+const put = (db, st, k, v) => tx(db, st, "readwrite", s => s.put(v, k));
+const del = (db, st, k) => tx(db, st, "readwrite", s => s.delete(k));
+function newer(a, b) { const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; }
+
+let db = null, bundled = null, active = null, blobUrls = {};
+const frame = document.createElement("iframe");
+window.NP_HOST = {
+  url(p) { return blobUrls[p] || (CONFIG.local + p); },
+  apply() { location.reload(); },
+  open(u) { window.open(u, "_blank"); },
+  version() { return active && active.version; }
+};
+function tell(msg) { try { frame.contentWindow.postMessage(msg, "*"); } catch (e) {} }
+
+async function boot() {
+  bundled = await (await fetch(CONFIG.local + "version.json", { cache: "no-store" })).json();
+  active = bundled;
+  try {
+    db = await idb();
+    const inst = await get(db, ST_META, "manifest");
+    // usa a versão baixada só se for mais nova que a do APK e estiver completa
+    if (inst && newer(inst.version, bundled.version) && (inst.minApk || 1) <= (bundled.apk || 1)) {
+      const urls = {}; let ok = true;
+      for (const [p, f] of Object.entries(inst.files)) {
+        if (bundled.files[p] && bundled.files[p].h === f.h) continue;
+        const b = await get(db, ST_FILES, p + "@" + f.h);
+        if (!b) { ok = false; break; }
+        urls[p] = URL.createObjectURL(b);
+      }
+      if (ok) { active = inst; blobUrls = urls; }
+    }
+  } catch (e) { console.warn("sem banco de atualizações", e); }
+  let html;
+  if (blobUrls["index.html"]) html = await (await fetch(blobUrls["index.html"])).text();
+  else html = await (await fetch(CONFIG.local + "index.html")).text();
+  frame.srcdoc = html;
+  document.body.appendChild(frame);
+  frame.onload = () => { document.getElementById("boot").remove(); setTimeout(check, 1500); };
+}
+
+async function check() {
+  if (!db || navigator.onLine === false) return;
+  let remote;
+  try { remote = await (await fetch(CONFIG.remote + "version.json?t=" + Date.now(), { cache: "no-store" })).json(); } catch (e) { return; }
+  if (!remote || !remote.version) return;
+  const myApk = bundled.apk || 1;
+  if ((remote.apk || 1) > myApk) tell({ np: "apk-update", url: remote.apkUrl, version: remote.version });
+  if (!newer(remote.version, active.version) || (remote.minApk || 1) > myApk) return;
+  try {
+    for (const [p, f] of Object.entries(remote.files)) {
+      if (bundled.files[p] && bundled.files[p].h === f.h) continue;          // já veio no APK
+      if (await get(db, ST_FILES, p + "@" + f.h)) continue;                 // já baixado antes
+      const r = await fetch(CONFIG.remote + encodeURI(p) + "?h=" + f.h, { cache: "no-store" });
+      if (!r.ok) throw new Error("falhou " + p);
+      const b = await r.blob();
+      await put(db, ST_FILES, p + "@" + f.h, b);
+    }
+    // apaga arquivos de versões antigas que não servem mais
+    const keep = new Set(Object.entries(remote.files).map(([p, f]) => p + "@" + f.h));
+    const keys = await tx(db, ST_FILES, "readonly", s => s.getAllKeys());
+    for (const k of keys || []) if (!keep.has(k)) await del(db, ST_FILES, k);
+    await put(db, ST_META, "manifest", remote);
+    tell({ np: "update-ready", version: remote.version, notes: remote.notes || "" });
+  } catch (e) { console.warn("atualização interrompida, tento de novo na próxima vez", e); }
+}
+addEventListener("online", () => setTimeout(check, 2000));
+// botão voltar do Android: o jogo decide (pausar, fechar tela); se ele não usar, o app fecha
+try {
+  const CapApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+  if (CapApp) CapApp.addListener("backButton", () => {
+    let used = false;
+    try { const G = frame.contentWindow.H; used = !!(G && G.back && G.back()); } catch (e) {}
+    if (!used) CapApp.exitApp();
+  });
+} catch (e) {}
+boot().catch(e => { document.getElementById("boot").textContent = "Erro ao abrir o jogo: " + e.message; });
+</script>
+</body>
+</html>

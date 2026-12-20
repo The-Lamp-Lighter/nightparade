@@ -1,12 +1,12 @@
 {
- "version": "1.1.0",
- "apk": 1,
- "notes": "Partidas de 10 minutos com amanhecer, Modo Infinito separado, perfis com nível de conta, conquistas, opções e colisões no mapa.",
- "apkUrl": "https://github.com/The-Lamp-Lighter/night-parade/releases/latest",
+ "version": "1.2.1",
+ "apk": 2,
+ "notes": "Novo modo Aventura: masmorras, enigmas, baús, salas secretas, equipamentos e encantamentos! Tela inicial com dois modos, botão de sair, telas de carregamento novas e várias correções.",
+ "apkUrl": "https://github.com/The-Lamp-Lighter/nightparade/releases/latest",
  "files": {
   "index.html": {
-   "h": "bba89896a0441ce8",
-   "s": 1177602
+   "h": "bf616643da4ff964",
+   "s": 1524137
   },
   "music/s3.ogg": {
    "h": "682cac18e04935e1",

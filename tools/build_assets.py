@@ -163,6 +163,42 @@ DEC = {
 for k, (src, x, y, w, h) in DEC.items():
     put('d_' + k, cr(src, x, y, w, h))
 
+
+# ================= Modo Aventura =================
+CHARS2=['Villager','Villager2','Villager3','Woman','OldMan','Child','Samurai','NinjaGreen','NinjaGray','NinjaYellow','Knight','NinjaFire','Shaman']
+for c in CHARS2:
+    put('c_' + c, img(f'Actor/Character/{c}/SpriteSheet.png'), 16, 16)
+    put('f_' + c, img(f'Actor/Character/{c}/Faceset.png'))
+RL=img('Backgrounds/Tilesets/TilesetRelief.png')
+put('w_face_g', RL.crop((64,0,112,48)))      # paredão de pedra (cinza-esverdeado)
+put('w_face_b', RL.crop((64,80,112,128)))    # paredão de terra (marrom)
+IF=img('Backgrounds/Tilesets/Interior/TilesetInteriorFloor.png')
+put('fl_cobble', IF.crop((192,208,224,240)))
+put('fl_temple', IF.crop((176,96,240,160)))
+put('fl_sand', IF.crop((0,192,64,256)))
+put('fl_tile', IF.crop((176,0,240,64)))
+DG=img('Backgrounds/Tilesets/TilesetDungeon.png')
+def dt(name,tx,ty): put(name, DG.crop((tx*16,ty*16,tx*16+16,ty*16+16)))
+dt('o_lock',0,0);dt('o_plate',0,1);dt('o_plate2',1,1);dt('o_crate',2,1);dt('o_crate2',3,1);dt('o_spikes',4,1);dt('o_grate',5,1)
+dt('o_brazOn',2,2);dt('o_brazOff',2,3);dt('o_block',8,3)
+for i,(tx,ty) in enumerate([(3,2),(4,2),(5,2),(6,2),(7,2)]): dt(f'o_orb{i}',tx,ty)
+put('i_goldkey', img('Items/Treasure/GoldKey.png'));put('i_silverkey', img('Items/Treasure/SilverKey.png'))
+put('i_bigchest2', img('Items/Treasure/BigTreasureChest.png'), 16, 14)
+put('i_goldcup', img('Items/Treasure/GoldCup.png'))
+put('x_arrowp', img('FX/Projectile/Arrow.png'))
+for wname in os.listdir(os.path.join(PK,'Items/Weapons')):
+    f=os.path.join(PK,'Items/Weapons',wname,'Sprite.png')
+    if os.path.exists(f): put('wp_'+wname.replace(' ',''), Image.open(f).convert('RGBA'))
+put('x_campfire', img('Backgrounds/Animated/Campfire/SpriteSheet16x16.png').crop((0,0,384,64)), 32, 64)
+CA=img('Backgrounds/Tilesets/tileset_camp.png')
+put('d_tent', trim(CA.crop((64,0,112,48))));put('d_tent2', trim(CA.crop((112,0,160,48))))
+put('d_barrel', trim(CA.crop((48,0,64,32))));put('d_sign', trim(CA.crop((96,80,112,112))));put('d_logs', trim(CA.crop((0,0,48,16))))
+put('d_mapscroll', trim(CA.crop((128,80,160,112))))
+for k,p2 in [('wind','Spell/BookWind'),('heal2','Spell/Heal'),('shieldI','Items & Weapon/Guard'),('arrow','Items & Weapon/Arrow'),('interact','Job & Action/Interact'),('talk','Job & Action/Talk'),('punch','Job & Action/Punch'),('camo','Spell/Camouflage'),('water2','Spell/WaterCanon'),('orbP','Spell/OrbPlant'),('book','Spell/BookDeath'),('down','Spell/Downgrade'),('boot','Items & Weapon/Boot')]:
+    fp=os.path.join(PK,'Ui/Skill Icon',p2+'.png')
+    if os.path.exists(fp): put('ic_'+k, Image.open(fp).convert('RGBA'))
+    else: print('sem ícone',p2,file=sys.stderr)
+
 # ---------- interface ----------
 put('ui_dialog', img('Ui/Dialog/DialogueBoxSimple.png'))
 put('ui_choice', img('Ui/Dialog/ChoiceBox.png'))

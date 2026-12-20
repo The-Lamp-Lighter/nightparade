@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Night Parade</title>
 <meta name="claude:search" content="Night Parade: jogo de sobrevivência contra hordas para celular, em pixel art com visão de cima, feito com o pacote Ninja Adventure (CC0). Ninjas, monges e magos enfrentam yokais e monstros do folclore japonês em ondas cada vez maiores, com 22 heróis desbloqueáveis, 16 armas que evoluem, 16 chefes, 8 mundos, dificuldades por fases da lua, Noite sem Fim e desafio do dia.">
@@ -104,7 +105,7 @@ button.big{font-size:27px;min-height:58px}button.big2{min-height:50px;background
 input{user-select:text;-webkit-user-select:text;width:100%;font:18px NP;color:var(--ink);background:#140c1e;border:2px solid #000;box-shadow:inset 0 0 0 2px var(--line);padding:10px;outline:none}
 input:focus{box-shadow:inset 0 0 0 2px var(--acc)}
 input[type=range]{padding:0;height:26px;accent-color:#ffcf4a;box-shadow:none;border:0;background:transparent;margin-top:4px}
-#load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:18px NP;color:#ffcf4a;background:#120d1a}
+#load{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;font:18px NP;color:#ffcf4a;background:radial-gradient(circle at 50% 42%,#2a1f48 0,#120d1a 62%);z-index:60;transition:opacity .4s}#load.out{opacity:0;pointer-events:none}#load .lg{font:45px/.95 NP;color:#fff;text-align:center;text-shadow:3px 3px 0 #c83a3a,6px 6px 0 #000}#load img{width:96px;height:96px;image-rendering:pixelated;border:3px solid #000;background:#3a2c52;box-shadow:0 0 30px rgba(255,190,90,.25);animation:ldb 1.2s ease-in-out infinite}@keyframes ldb{50%{transform:translateY(-5px)}}#load .lb{width:200px;height:10px;border:2px solid #000;background:#140c1e;box-shadow:inset 0 0 0 1px #4a3a66}#load .lb i{display:block;height:100%;width:3%;background:linear-gradient(90deg,#ffb83a,#fff0a8);transition:width .15s}#load small{font:13px system-ui;color:#b9aecb;max-width:260px;text-align:center;line-height:1.5}
 </style>
 </head>
 <body>
@@ -116,7 +117,7 @@ input[type=range]{padding:0;height:26px;accent-color:#ffcf4a;box-shadow:none;bor
 </div>
 <div id="toast"></div>
 <div id="ovl"></div>
-<div id="load">Carregando…</div>
+<div id="load"><img id="ldimg" alt=""><div class="lg">NIGHT<br>PARADE</div><div class="lb"><i id="ldbar"></i></div><span id="ldtxt">Despertando os yokais…</span><small id="ldtip"></small></div>
 </div>
 <script>
 const GAME_VERSION="/*VERSION*/";
@@ -144,7 +145,8 @@ const IMG={},WH={},ICE={};
 const icon=k=>ASSETS['ic_'+k]?ASSETS['ic_'+k].u:ASSETS['i_'+k]?ASSETS['i_'+k].u:'';
 const face=s=>ASSETS['f_'+s]?ASSETS['f_'+s].u:'';
 const meta=k=>ASSETS[k]||{};
-function loadArt(){return Promise.all(Object.entries(ASSETS).map(([k,v])=>new Promise(res=>{const im=new Image();im.onload=()=>{const [c,g]=cnv(im.width,im.height);g.drawImage(im,0,0);IMG[k]=c;res()};im.onerror=res;im.src=v.u})))}
+function loadArt(){const E=Object.entries(ASSETS),n=E.length;let k0=0;try{$('ldimg').src=ASSETS['f_'+(CH[SAVE.char]||CH.akane).spr].u;$('ldtip').textContent=pick(TIPS)}catch(e){}const step=()=>{k0++;if(k0%20===0||k0===n){const b=$('ldbar');if(b)b.style.width=Math.round(k0/n*100)+'%'}};
+ return Promise.all(E.map(([k,v])=>new Promise(res=>{const im=new Image();im.onload=()=>{const [c,g]=cnv(im.width,im.height);g.drawImage(im,0,0);IMG[k]=c;step();res()};im.onerror=()=>{step();res()};im.src=v.u})))}
 function recolor(src,col,a,mode='source-atop'){const [c,g]=cnv(src.width,src.height);g.drawImage(src,0,0);g.globalCompositeOperation=mode;g.globalAlpha=a;g.fillStyle=col;g.fillRect(0,0,c.width,c.height);return c}
 function whiteOf(k){return WH[k]||(WH[k]=recolor(IMG[k],'#fff',1,'source-in'))}
 function iceOf(k){return ICE[k]||(ICE[k]=recolor(IMG[k],'#8fd8ff',.55))}
@@ -415,6 +417,7 @@ function recompute(){
  updWrow();
 }
 function newRun(cfg){
+ GK='horde';A=null;if(typeof hideAdvHud==='function')hideAdvHud();
  runId++;RUN=cfg||{stage:SAVE.stage,char:SAVE.char,moon:SAVE.selMoon[SAVE.stage]||0,mod:null,daily:false};
  stage=RUN.stage;const c=CH[RUN.char];buildStageArt(stage);const mn=RUN.moon||0;
  DIF={hp:1+.3*mn,dmg:1+.15*mn,spawn:1+.08*mn,spd:1+.03*mn,coin:(1+.25*mn)*(RUN.daily?1.5:1)*((c.perk&&c.perk.coin)||1)};
@@ -672,25 +675,28 @@ function genChoices(){
  return out;
 }
 let curChoices=[];
+let choiceReady=0;
 function openChoices(src){
- mode='level';choiceSrc=src;joy=null;
+ mode='level';choiceSrc=src;joy=null;choiceReady=performance.now()+(src==='chest'?900:380);
  if(src==='chest'){const evo=weapons.find(w=>w.lvl>=5&&!w.evo&&passives[EVO[w.id][0]]);if(evo){evo.evo=1;evosRun++;recompute();sfx('evo');const e=EVO[evo.id];
-   ovl.className='on';ovl.innerHTML=`<h2>Evolução!</h2><div class="card evo" style="cursor:default"><img src="${icon(evo.id)}" alt=""><div><b>${WD[evo.id].n} → ${e[1]}</b><p>${e[2]}</p></div></div><div class="row"><button class="pri" onclick="H.closeChoice()">Continuar</button></div>`;return}}
+   ovl.className='on';ovl.innerHTML=`<div class="lvhead"><b>EVOLUÇÃO!</b><span>Sua arma despertou</span></div><div class="chestbox"><div class="ray"></div><img src="${icon(evo.id)}" alt="" style="width:80px;height:80px"></div>
+   <div class="choice2" style="--cc:#ffcf4a;--cg:#a8641a;--cbg:#3a2a14;cursor:default"><span class="tg">EVOLUÇÃO</span><div class="ib"><img src="${icon(evo.id)}" alt=""></div><div><b>${WD[evo.id].n} → ${e[1]}</b><p>${e[2]}</p></div></div><div class="row"><button class="pri" onclick="H.closeChoice()">Incrível!</button></div>`;return}}
  curChoices=genChoices();sfx('level');
- ovl.className='on';ovl.innerHTML=`<h2>${src==='chest'?'Baú!':'Nível '+lvl+'!'}</h2><p class="hint" style="margin-top:0">Escolha uma melhoria</p>
- ${curChoices.map((c,i)=>{let ic,nm,tx,tag,hint='';
-  if(c.t==='w'){const w=weapons.find(x=>x.id===c.id);ic=c.id;nm=WD[c.id].n;if(c.up){tag=`<span class="nv">Nv ${w.lvl+1}</span>`;tx=WD[c.id].up[w.lvl];if(w.lvl+1===5)hint=`<small>No nível 5, com ${PD[EVO[c.id][0]].n}, evolui num baú.</small>`}else{tag='<span class="new">Arma nova!</span>';tx=WD[c.id].d}}
-  else if(c.t==='p'){const l=passives[c.id]||0;ic=c.id;nm=PD[c.id].n;tag=l?`<span class="nv">Nv ${l+1}</span>`:'<span class="new">Novo!</span>';tx=PD[c.id].d;const ws=weapons.filter(w=>EVO[w.id][0]===c.id&&!w.evo).map(w=>WD[w.id].n);if(ws.length)hint=`<small>Ajuda a evoluir: ${ws.join(', ')}</small>`}
-  else if(c.t==='heal'){ic='onigiri';nm='Onigiri';tag='';tx='Cura 50 de vida'}else{ic='moneybag';nm='Moedas';tag='';tx='+25 moedas'}
-  return`<div class="card" onclick="H.choose(${i})"><img src="${icon(ic)}" alt=""><div><b>${nm} ${tag}</b><p>${tx}</p>${hint}</div></div>`}).join('')}
- ${P.rerolls>0&&src!=='chest'?`<div class="row"><button onclick="H.reroll()">Trocar opções (${P.rerolls})</button></div>`:''}
- <div class="inv">${invHTML()}</div>`;
+ const pips=(cur,max,c)=>`<div class="lvpips">${Array.from({length:max},(_,k)=>`<i class="${k<cur?'f':k===cur?'n':''}"></i>`).join('')}</div>`;
+ ovl.className='on';ovl.innerHTML=(src==='chest'?`<div class="lvhead"><b>BAÚ!</b><span>Escolha seu tesouro</span></div><div class="chestbox" style="height:100px"><div class="ray"></div><div style="position:relative;width:84px;height:74px;background:url(${ASSETS.i_bigchest2.u}) 0 0/200% 100% no-repeat;image-rendering:pixelated;animation:shake .5s 2"></div></div>`:`<div class="lvhead"><b>NÍVEL ${lvl}</b><span>Escolha uma melhoria</span></div>`)+
+ curChoices.map((c,i)=>{let ic,nm,tx,tag,hint='',col='#9a8ac8',cg='#5a4a8a',cbg='#2a2040',pp='';
+  if(c.t==='w'){const w=weapons.find(x=>x.id===c.id);ic=c.id;nm=WD[c.id].n;if(c.up){tag='ARMA';col='#ffcf4a';cg='#a8641a';cbg='#33261a';tx=WD[c.id].up[w.lvl];pp=pips(w.lvl,5);if(w.lvl+1===5)hint=`<small style="color:#ffcf4a;font-size:11px">Nível máximo! Com ${PD[EVO[c.id][0]].n}, evolui num baú.</small>`}else{tag='NOVA ARMA';col='#6fd0ff';cg='#2a6ab8';cbg='#16283a';tx=WD[c.id].d;pp=pips(0,5)}}
+  else if(c.t==='p'){const l=passives[c.id]||0;ic=c.id;nm=PD[c.id].n;tag=l?'ITEM':'NOVO ITEM';col='#8ff0b0';cg='#2a8a4a';cbg='#18301f';tx=PD[c.id].d;pp=pips(l,PD[c.id].max);const ws=weapons.filter(w=>EVO[w.id][0]===c.id&&!w.evo).map(w=>WD[w.id].n);if(ws.length)hint=`<small style="color:#8ff0b0;font-size:11px">Ajuda a evoluir: ${ws.join(', ')}</small>`}
+  else if(c.t==='heal'){ic='onigiri';nm='Onigiri';tag='CURA';tx='Cura 50 de vida'}else{ic='moneybag';nm='Moedas';tag='OURO';tx='+25 moedas'}
+  return`<div class="choice2" style="--cc:${col};--cg:${cg};--cbg:${cbg};animation-delay:${(src==='chest'?.55:0)+i*.09}s" onclick="H.choose(${i})"><span class="tg">${tag}</span><div class="ib"><img src="${icon(ic)}" alt=""></div><div style="flex:1"><b>${nm}</b>${pp}<p>${tx}</p>${hint}</div></div>`}).join('')+
+ `${P.rerolls>0&&src!=='chest'?`<div class="row"><button onclick="H.reroll()">Trocar opções (${P.rerolls})</button></div>`:''}<h3 style="text-align:center">Seu arsenal</h3><div class="inv">${invHTML()}</div>`;
+ if(src==='chest')sfx('chest');
 }
 H.reroll=()=>{if(P.rerolls<=0)return;P.rerolls--;sfx('click');openChoices('level')};
 H.closeChoice=()=>{ovl.className='';ovl.innerHTML='';mode='play'};
 function invHTML(){return weapons.map(w=>`<span><img src="${icon(w.id)}" alt="" style="${w.evo?'outline:2px solid #ffcf4a':''}"><em>${w.evo?'★':w.lvl}</em></span>`).join('')+Object.entries(passives).map(([k,l])=>`<span><img src="${icon(k)}" alt=""><em>${l}</em></span>`).join('')}
 function updWrow(){const el=$('wrow');if(!el)return;el.innerHTML=weapons.map(w=>`<img class="${w.evo?'evo':''}" src="${icon(w.id)}" alt="">`).join('')+Object.keys(passives).map(k=>`<img src="${icon(k)}" alt="">`).join('')}
-H.choose=i=>{const c=curChoices[i];if(!c)return;sfx('click');
+H.choose=i=>{const c=curChoices[i];if(!c)return;if(performance.now()<choiceReady&&!BOT)return;sfx('click');
  if(c.t==='w'){const w=weapons.find(x=>x.id===c.id);if(w)w.lvl++;else weapons.push({id:c.id,lvl:1,t:.2,evo:0})}
  else if(c.t==='p')passives[c.id]=(passives[c.id]||0)+1;
  else if(c.t==='heal')P.heal+=50;else coinsRun+=25;
@@ -717,9 +723,10 @@ function update(dt){
  if(pendLv>0)openChoices('level');
 }
 function loop(ts){requestAnimationFrame(loop);let dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+ if(GK==='adv'&&A&&mode!=='menu'){advLoop(dt,ts/1000);return}
  if(mode==='play'){acc+=dt;const step=1/60;let n=0;while(acc>=step&&n<4&&mode==='play'){update(step);acc-=step;n++}if(n>=4)acc=0}
  if(mode==='play'||mode==='level'||mode==='pause'||mode==='over')draw(ts/1000);
- else if(mode==='menu')drawMenuBg(ts/1000);
+ else if(mode==='menu'){if(GK==='advmenu')drawCampBg(ts/1000);else drawMenuBg(ts/1000)}
  if(mode==='play')updHud();
 }
 
@@ -914,7 +921,7 @@ function updHud(){
 }
 let toastT=0;function toast(m,dur=2600){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),dur)}
 function vib(ms){try{if(SAVE.opt.vib&&navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
-function togglePause(){if(mode==='play'){mode='pause';joy=null;sfx('click');ovl.className='on';ovl.style.background='';
+function togglePause(){if(GK==='adv'&&A){if(mode==='play'||mode==='map'){if(mode==='map')closeMap();H.advPause()}else if(mode==='pause'&&screen!=='advinv')H.advResume();return}if(mode==='play'){mode='pause';joy=null;sfx('click');ovl.className='on';ovl.style.background='';
  ovl.innerHTML=`<h2>Pausa</h2><div class="stat"><div><b>${fmt(T)}</b><span>${endless?'Modo Infinito':'amanhece em '+fmt(Math.max(0,RUN_LEN-T))}</span></div><div><b>${kills}</b><span>inimigos derrotados</span></div></div><h3>Seu arsenal</h3>
  ${weapons.map(w=>{const e=EVO[w.id];return`<div class="card ${w.evo?'evo':''}" style="cursor:default"><img src="${icon(w.id)}" alt=""><div><b>${w.evo?e[1]:WD[w.id].n} <span class="nv">${w.evo?'★':'Nv '+w.lvl}</span></b><p>${w.evo?e[2]:WD[w.id].d}</p>${w.evo?'':`<small>Evolui: nível 5 + ${PD[e[0]].n}, depois abra um baú</small>`}</div></div>`}).join('')}
  ${Object.keys(passives).length?`<h3>Itens</h3><div class="inv">${Object.entries(passives).map(([k,l])=>`<span><img src="${icon(k)}" alt=""><em>${l}</em></span>`).join('')}</div>`:''}
@@ -957,7 +964,7 @@ function endRun(win,quit){
  <div class="pnl"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font:18px NP">Conta Nv ${P2.lvl}</b><span style="color:var(--acc);font:18px NP">+${accXp} XP</span></div><div class="accbar"><i id="accb" style="width:${ups.length?0:Math.round(xp0/accNeed(lv0)*100)}%"></i></div><small style="color:var(--mut)">${P2.xp} / ${accNeed(P2.lvl)} para o nível ${P2.lvl+1}</small></div>
  ${unl}
  <h3>Arsenal final</h3><div class="inv">${invHTML()}</div>
- <div class="row"><button onclick="H.menu()">Menu</button><button class="pri" onclick="H.again()">Jogar de novo</button></div>`;
+ <div class="row"><button onclick="H.horde()">Menu</button><button class="pri" onclick="H.again()">Jogar de novo</button></div>`;
  requestAnimationFrame(()=>setTimeout(()=>{const el=$('accb');if(el)el.style.width=Math.round(P2.xp/accNeed(P2.lvl)*100)+'%'},60))},win?500:800);
 }
 function statBars(c){const b=(l,v)=>`<div class="bar"><span>${l}</span><u><i style="width:${Math.round(Math.min(1,v)*100)}%"></i></u></div>`;return`<div class="bars">${b('vida',c.hp/180)}${b('veloc.',c.spd/1.3)}${b('dano',c.dmg/1.3)}${b('defesa',(c.armor+1)/4)}</div>`}
@@ -1006,12 +1013,13 @@ H.setup=kind=>{sfx('click');setupKind=kind;screen='setup';bg(0);
  <h3>Dificuldade</h3>
  <div class="stg" style="cursor:default"><button onclick="H.moon(-1)" ${selM<=0?'disabled':''}>◀</button><div style="flex:1;text-align:center"><b>${moonName(selM)}</b><span>${selM?`Inimigos +${selM*30}% de vida e +${selM*15}% de dano · moedas +${selM*25}%`:'Dificuldade normal'}</span></div><button onclick="H.moon(1)" ${selM>=maxM?'disabled':''}>▶</button></div>
  <p class="hint" style="margin-top:4px">Sobreviver numa lua libera a próxima. Depois da Lua de Sangue vêm os eclipses, sem limite.</p>
- <div class="row"><button onclick="H.menu()">Voltar</button><button class="pri" onclick="H.play()" style="flex:2;font-size:27px">Começar</button></div>`;ovl.scrollTop=0};
+ <div class="row"><button onclick="H.horde()">Voltar</button><button class="pri" onclick="H.play()" style="flex:2;font-size:27px">Começar</button></div>`;ovl.scrollTop=0};
 H.setStage=i=>{if(i>=SAVE.unlocked)return;SAVE.stage=i;save();H.setup(setupKind)};
 H.moon=d=>{const st=SAVE.stage,maxM=(SAVE.moon[st]??-1)+1;SAVE.selMoon[st]=clamp((SAVE.selMoon[st]||0)+d,0,maxM);save();H.setup(setupKind)};
-H.play=()=>{sfx('click');bg(0);if(SAVE.stage>=SAVE.unlocked)SAVE.stage=0;if(!heroOpen(SAVE.char))SAVE.char='akane';const st=SAVE.stage,maxM=(SAVE.moon[st]??-1)+1;newRun({stage:st,char:SAVE.char,moon:Math.min(SAVE.selMoon[st]||0,maxM),mod:null,daily:false,endless:setupKind==='inf'})};
-H.daily=()=>{sfx('click');bg(0);newRun(dailyCfg())};
-H.again=()=>{sfx('click');newRun(RUN)};
+H.play=()=>{sfx('click');if(SAVE.stage>=SAVE.unlocked)SAVE.stage=0;if(!heroOpen(SAVE.char))SAVE.char='akane';const st=SAVE.stage,maxM=(SAVE.moon[st]??-1)+1;const cfg={stage:st,char:SAVE.char,moon:Math.min(SAVE.selMoon[st]||0,maxM),mod:null,daily:false,endless:setupKind==='inf'};hordeLoad(cfg)};
+function hordeLoad(cfg){showLoading({title:STAGES[cfg.stage].n,sub:(cfg.endless?'Modo Infinito · ':'')+moonName(cfg.moon||0),art:THUMBS?THUMBS[cfg.stage]:'',spr:CH[cfg.char].spr},()=>{bg(0);newRun(cfg)})}
+H.daily=()=>{sfx('click');hordeLoad(dailyCfg())};
+H.again=()=>{sfx('click');hordeLoad(RUN)};
 
 /* ---------- heróis ---------- */
 H.heroes=back=>{if(back)heroBack=back;sfx('click');bg(0);screen='heroes';const sel=SAVE.char;
@@ -1080,35 +1088,38 @@ H.options=back=>{if(back)optBack=back;sfx('click');bg(0);screen='options';const 
  <div class="shop"><div><b>Música</b><input type="range" min="0" max="100" value="${Math.round(o.mus*100)}" oninput="H.vol('mus',this.value)"></div><button class="${SAVE.music?'pri':''}" onclick="H.togMus()">${SAVE.music?'Ligada':'Desligada'}</button></div>
  <div class="shop"><div><b>Efeitos sonoros</b><input type="range" min="0" max="100" value="${Math.round(o.sfx*100)}" oninput="H.vol('sfx',this.value)" onchange="sfx('coin')"></div><button class="${SAVE.mute?'':'pri'}" onclick="H.togSfx()">${SAVE.mute?'Desligados':'Ligados'}</button></div>
  ${tg('vib','Vibrar ao levar dano')}${tg('nums','Números de dano')}${tg('shake','Tremor de tela')}
- <div class="row"><button class="pri" onclick="${optBack==='pause'?'H.backPause()':'H.menu()'}">Voltar</button></div>`};
+ <div class="row"><button class="pri" onclick="${optBack==='pause'?'H.backPause()':optBack==='advpause'?'H.advPause2()':'H.menu()'}">Voltar</button></div>`};
 H.vol=(k,v)=>{SAVE.opt[k]=v/100;applyOpts();save()};
 H.opt=k=>{SAVE.opt[k]=!SAVE.opt[k];save();if(k==='vib')vib(40);H.options()};
-H.togMus=()=>{SAVE.music=!SAVE.music;save();if(SAVE.music)music(optBack==='pause'?STAGES[stage].mus:'menu');else music(null);H.options()};
+H.togMus=()=>{SAVE.music=!SAVE.music;save();if(SAVE.music)music(optBack==='pause'?STAGES[stage].mus:optBack==='advpause'&&A?MISSIONS[A.mi].mus:'menu');else music(null);H.options()};
 H.togSfx=()=>{SAVE.mute=!SAVE.mute;save();H.options()};
 H.backPause=()=>{mode='play';togglePause()};
 
 /* ---------- bestiário e santuário ---------- */
-H.bestiary=()=>{sfx('click');bg(0);screen='best';const fc=e=>face(e.s.slice(2))||ASSETS[e.s].u;ovl.innerHTML=`<h2>Bestiário</h2><h3>Chefes</h3><div class="bes">${Object.keys(BOSS).map(k=>`<div><img src="${fc(EN[k])}" alt=""><b>${EN[k].n.split(',')[0]}</b>${EN[k].n.split(', ')[1]||''}</div>`).join('')}</div><h3>Inimigos</h3><div class="bes">${Object.entries(EN).filter(([k,e])=>!e.prop&&!e.boss&&k!=='kogumo').map(([k,e])=>`<div><img src="${fc(e)}" alt=""><b>${e.n}</b>${e.d}</div>`).join('')}</div><div class="row"><button class="pri" onclick="H.menu()">Voltar</button></div>`;ovl.scrollTop=0};
+H.bestiary=()=>{sfx('click');bg(0);screen='best';const fc=e=>face(e.s.slice(2))||ASSETS[e.s].u;ovl.innerHTML=`<h2>Bestiário</h2><h3>Chefes</h3><div class="bes">${Object.keys(BOSS).map(k=>`<div><img src="${fc(EN[k])}" alt=""><b>${EN[k].n.split(',')[0]}</b>${EN[k].n.split(', ')[1]||''}</div>`).join('')}</div><h3>Inimigos</h3><div class="bes">${Object.entries(EN).filter(([k,e])=>!e.prop&&!e.boss&&k!=='kogumo').map(([k,e])=>`<div><img src="${fc(e)}" alt=""><b>${e.n}</b>${e.d}</div>`).join('')}</div><div class="row"><button class="pri" onclick="H.horde()">Voltar</button></div>`;ovl.scrollTop=0};
 H.shop=()=>{sfx('click');bg(0);screen='shop';ovl.innerHTML=`<h2>Santuário</h2><p class="hint" style="margin-top:0">Ofereça moedas para bênçãos que valem para todas as partidas. Você tem <span class="coins">${CI} ${SAVE.coins}</span>.</p>
  ${Object.entries(META).map(([k,m])=>{const l=SAVE.meta[k]||0,c=m.cost[l];return`<div class="shop"><img src="${icon(m.ic)}" alt=""><div><b>${m.n}</b><span>${m.d}</span><div class="pips">${[...Array(m.max)].map((_,i)=>`<i class="${i<l?'f':''}"></i>`).join('')}</div></div><button onclick="H.buy('${k}')" ${l>=m.max||SAVE.coins<c?'disabled':''}>${l>=m.max?'Máximo':c}</button></div>`}).join('')}
- <div class="row"><button class="pri" onclick="H.menu()">Voltar</button></div>`};
+ <div class="row"><button class="pri" onclick="H.horde()">Voltar</button></div>`};
 H.buy=k=>{const m=META[k],l=SAVE.meta[k]||0,c=m.cost[l];if(l>=m.max||SAVE.coins<c)return;SAVE.coins-=c;SAVE.meta[k]=l+1;save();sfx('buy');const y=ovl.scrollTop;H.shop();ovl.scrollTop=y};
 
 /* ---------- botão voltar do Android ---------- */
 let backT=0;
 H.back=()=>{
+ if(typeof LOADING!=='undefined'&&LOADING)return true;
+ if(GK==='adv'&&A){if(mode==='dialog'){dlgNext();return true}if(mode==='map'){closeMap();return true}if(mode==='play'){H.advPause();return true}if(mode==='pause'){if(screen==='advinv'||screen==='options'||screen==='advquit'){H.advPause2();return true}H.advResume();return true}if(mode==='over'){H.adv();return true}return true}
  if(mode==='play'){togglePause();return true}
  if(mode==='pause'){H.resume();return true}
  if(mode==='level'||mode==='load')return true;
- if(mode==='over'){H.menu();return true}
- if(mode==='menu'){if(screen==='newprof'&&!SAVE.profile.name)return false;if(screen==='heroes'){H.heroDone();return true}if(screen==='options'&&optBack==='pause'){H.backPause();return true}if(screen==='rename'){H.profile();return true}if(screen==='profiles'){H.profile();return true}if(screen!=='home'){H.menu();return true}
+ if(mode==='over'){H.horde();return true}
+ if(mode==='menu'){if(screen==='newprof'&&!SAVE.profile.name)return false;if(screen==='heroes'){H.heroDone();return true}if(screen==='options'&&optBack==='pause'){H.backPause();return true}if(screen==='rename'||screen==='profiles'){H.profile();return true}
+  if(['advworld','advinv','advshop'].includes(screen)){H.adv();return true}if(screen==='setup'||screen==='shop'||screen==='best'){H.horde();return true}if(screen!=='home'){H.menu();return true}
   const now=Date.now();if(now-backT<2000)return false;backT=now;toast('Toque em voltar de novo para sair',1800);return true}
  return true};
-
+/*ADV*/
 function resize(){const w=Math.min(innerWidth,innerHeight*.62);VH=clamp(Math.round(VW*innerHeight/w),300,520);cv.width=VW;cv.height=VH;$('stage').style.width=w+'px';ctx.imageSmoothingEnabled=false;makeNight();if(SPT.length)for(const p of SPT){p.x=rnd(0,VW);p.y=rnd(0,VH)}}
 addEventListener('resize',resize);
-H._dbg=()=>({get P(){return P},get E(){return E},get O(){return O},get T(){return T},set T(v){T=v},get lvl(){return lvl},get mode(){return mode},get weapons(){return weapons},get passives(){return passives},get kills(){return kills},get arena(){return arena},get PK(){return PK},spawnE,fire,recompute,update,openChoices,genChoices,endRun,drop:(k)=>drop(k,P.x+20,P.y),set freeze(v){freezeT=v},get endless(){return endless},newRun,STAGES,dailyCfg,SAVE,CH,BOSS,EN,WD,startArena,heroOpen,set bot(f){BOT=f},get PROFS(){return PROFS},get stage(){return stage},collideDecor,cellDecor,needFor,get won(){return won},get pendLv(){return pendLv},draw});
-loadArt().then(()=>{buildArt();buildHud();applyOpts();resize();$('load').remove();H.menu();requestAnimationFrame(loop)});
+H._dbg=()=>({get P(){return P},get E(){return E},get O(){return O},get T(){return T},set T(v){T=v},get lvl(){return lvl},get mode(){return mode},get weapons(){return weapons},get passives(){return passives},get kills(){return kills},get arena(){return arena},get PK(){return PK},spawnE,fire,recompute,update,openChoices,genChoices,endRun,drop:(k)=>drop(k,P.x+20,P.y),set freeze(v){freezeT=v},get endless(){return endless},newRun,STAGES,dailyCfg,SAVE,CH,BOSS,EN,WD,startArena,heroOpen,set bot(f){BOT=f},get PROFS(){return PROFS},get stage(){return stage},collideDecor,cellDecor,needFor,get won(){return won},get pendLv(){return pendLv},draw,get A(){return A},AIN,advUse,advPotion,advArt,interactables,objTarget,advStartMission,genLevel,advSave,advStats,rollItem,MISSIONS,advFinish,advUpdate,advDraw,get GK(){return GK},get screen(){return screen},advHurt:(...a)=>advHurt(...a)});
+loadArt().then(()=>{$('ldtxt').textContent='Preparando o mundo…';setTimeout(()=>{buildArt();buildHud();applyOpts();resize();H.menu();requestAnimationFrame(loop);const l=$('load');l.classList.add('out');setTimeout(()=>l.remove(),450)},30)});
 }
 </script>
 </body>

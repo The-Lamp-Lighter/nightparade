@@ -1,10 +1,21 @@
 # Night Parade
 
-Jogo de sobrevivência contra hordas para celular, offline, em pixel art.
+Jogo para celular, offline, em pixel art, com dois modos.
 Ninjas, monges e magos enfrentam o desfile dos cem demônios do folclore japonês.
+
+**Enxame**: sobrevivência contra hordas, com melhorias a cada nível.
+
+**Aventura** (desde a 1.2.0): masmorras geradas a cada partida, no estilo dungeon crawler.
+- 8 missões de história + 2 missões secretas (achadas por pedaços de mapa)
+- enigmas: braseiros, placas de pressão, esferas na ordem do mural, chave e porta trancada
+- salas secretas atrás de paredes rachadas ou alavancas, baús comuns, grandes e dourados
+- emboscadas, lanternas que geram inimigos, aldeões para libertar e um guardião em cada missão
+- armas corpo a corpo, arcos, armaduras e artefatos em 3 raridades (Comum, Raro, Único)
+- encantamentos com pontos de nível, mercador, mapa da masmorra e 10 níveis de Ameaça por missão
 
 - partidas de 10 minutos: chefes aos 4 e aos 8 minutos, e a noite acaba no amanhecer
 - Modo Infinito separado, com escolha de mundo, dificuldade e herói
+Enxame:
 - 22 heróis (4 iniciais, 18 para liberar por progresso, conquistas ou moedas)
 - 16 armas, cada uma com 5 níveis e uma evolução
 - 8 mundos, 18 chefes, 35 tipos de inimigos, com colisão nos objetos do mapa
@@ -20,6 +31,7 @@ Arte, música e efeitos sonoros: **Ninja Adventure**, de Pixel-boy e AAA, licen�
 | --- | --- |
 | `game/` | O jogo pronto. É daqui que o app baixa as atualizações. |
 | `src/game.html` | O código do jogo (edite aqui). |
+| `src/adv_*.js` | O modo Aventura (dados, gerador de masmorras, jogo e telas). Entram no jogo pelo `tools/build.py`. |
 | `build/` | Arte, sons, músicas e fonte já recortados do pacote. |
 | `tools/` | Scripts que montam o jogo e o ícone. |
 | `app/` | O aplicativo Android (Capacitor) que roda o jogo e busca atualizações. |
@@ -40,15 +52,20 @@ Arte, música e efeitos sonoros: **Ninja Adventure**, de Pixel-boy e AAA, licen�
 3. Rode `python3 tools/build.py` (gera a pasta `game/`).
 4. Envie para o GitHub (commit + push na branch `main`). Pronto: os celulares recebem na próxima vez que abrirem o jogo com internet.
 
+O app procura as atualizações em
+`https://raw.githubusercontent.com/The-Lamp-Lighter/nightparade/main/game/`
+(definido em `app/www-src/index.html`, no `CONFIG.remote`). Se o repositório mudar de nome,
+troque ali e gere um APK novo. O GitHub pode levar uns 5 minutos para entregar arquivos recém-enviados.
+
 ### Quando precisa de um APK novo
 
 Só quando mudar algo na pasta `app/` (ícone, nome, permissões, o carregador).
-Nesse caso aumente também `"apk"` em `version.json` (1 → 2). O GitHub gera o APK
+Nesse caso aumente também `"apk"` em `version.json` (por exemplo 2 → 3). O GitHub gera o APK
 sozinho (aba **Actions**) e publica em **Releases**; o jogo avisa no menu que há um app novo.
 
 ## Primeira vez
 
-1. Crie no GitHub o repositório **night-parade** na sua conta (`The-Lamp-Lighter`), público.
+1. Crie no GitHub o repositório **nightparade** na sua conta (`The-Lamp-Lighter`), público.
    Se usar outro nome, troque o endereço em `app/www-src/index.html` (linha `remote:`) e `apkUrl` em `version.json`.
 2. Envie todos estes arquivos para a branch `main`.
 3. Abra a aba **Actions**, escolha **Gerar APK** e clique em **Run workflow**.

@@ -1,0 +1,270 @@
+0|Rin jumped the palace wall on the first night of the Parade. She says a princess who hides doesn't deserve the title. She carries the family treasure to pay whoever helps her|Rin saltó la muralla del palacio la primera noche del Desfile. Dice que una princesa que se esconde no merece el título. Lleva el tesoro de la familia para pagar a quien la ayude
+1|Ichirō trained half the heroes of the valley between one cup of tea and the next. He faced the Parade once, fifty years ago, and swore no one would ever face it alone|Ichirō entrenó a la mitad de los héroes del valle entre una taza de té y otra. Ya enfrentó al Desfile una vez, hace cincuenta años, y juró no dejar que nadie lo enfrente solo
+2|Hotaru was the Blue clan's messenger: she delivered letters before the sender finished writing them. Now she runs ahead of the Parade to save whoever was left behind|Hotaru era la mensajera del clan Azul: entregaba cartas antes de que el remitente terminara de escribirlas. Ahora corre delante del Desfile para salvar a quien se quedó atrás
+3|Arthur arrived on a ship from across the sea, chasing a legend about a lantern that never goes out. He found the lantern broken and decided to stay until it's fixed|Arthur llegó en un barco de ultramar buscando una leyenda sobre una linterna que nunca se apaga. Encontró la linterna rota y decidió quedarse hasta arreglarla
+4|Hone died in a battle against the Parade a hundred years ago and simply refused to stay down. He still thinks he's late for his guard shift|Hone murió en una batalla contra el Desfile hace cien años y simplemente se negó a quedarse tumbado. Todavía cree que llega tarde a su turno de guardia
+5|The Eternal Lantern shines again. The Parade of a Hundred Demons retreats into the shadows… for now. The echoes of the night live on in the higher Threats|La Linterna Eterna vuelve a brillar. El Desfile de los Cien Demonios se retira a las sombras… por ahora. Los ecos de la noche siguen en las Amenazas más altas
+6|Bakuha was kicked out of three ninja schools for "excessive enthusiasm". The Parade was the first time anyone asked her to blow something up|Bakuha fue expulsada de tres escuelas ninja por "exceso de entusiasmo". El Desfile fue la primera vez que alguien le pidió que hiciera explotar algo
+7|Tsukiko reads the sky and writes talismans with moonlight ink. She foresaw the Lantern breaking, but no one believed a fourteen-year-old girl|Tsukiko lee el cielo y escribe talismanes con tinta de luz de luna. Ella predijo que la Linterna se rompería, pero nadie le creyó a una niña de catorce años
+8|Midori protects the sacred groves and talks to the trees. They told her the Parade trampled the oldest roots, and she won't forgive that|Midori protege los bosques sagrados y habla con los árboles. Ellos le contaron que el Desfile pisoteó las raíces más antiguas, y eso no lo perdona
+9|Nami was raised by fishermen and learned to swim before she could walk. Since the Umibōzu took her father's boat, she listens to the sea for clues|Nami fue criada por pescadores y aprendió a nadar antes que a caminar. Desde que el Umibōzu se llevó el barco de su padre, escucha al mar buscando pistas
+10|Kin was the lucky statue at the temple gate. When the Lantern broke, she woke up. She walks slowly, shines brightly and attracts coins like a magnet|Kin era la estatua de la suerte en la entrada del templo. Cuando la Linterna se rompió, despertó. Camina despacio, brilla mucho y atrae monedas como un imán
+11|Musashi wanders the land challenging the best swordsmen. He joined the fight against the Parade because he heard the Crimson Samurai was invincible|Musashi recorre el país desafiando a los mejores espadachines. Se unió a la lucha contra el Desfile porque oyó que el Samurái Carmesí era invencible
+12|No one has seen Kitsune's face. Some say she's a real fox, others that she's a princess in disguise. She just smiles behind the mask|Nadie ha visto el rostro de Kitsune. Unos dicen que es un zorro de verdad, otros que es una princesa disfrazada. Ella solo sonríe detrás de la máscara
+13|Kaeru is a warrior frog from the swamp who wears a mask to look scarier. It doesn't work, but nobody has the heart to tell him|Kaeru es una rana guerrera del pantano que usa una máscara para parecer más aterradora. No funciona, pero nadie se atreve a decírselo
+14|Kuro was investigating disappearances in the capital when he found out the culprits weren't human. He writes everything in a notebook he never shows anyone|Kuro investigaba desapariciones en la capital cuando descubrió que los culpables no eran personas. Lo anota todo en un cuaderno que nunca le enseña a nadie
+15|A giant samurai has taken the Temple of Leaves. The inner gates are locked: find the golden key and solve the orb puzzle|Un samurái gigante tomó el Templo de las Hojas. Las puertas interiores están cerradas: encuentra la llave dorada y resuelve el enigma de las esferas
+16|The last fragment lies at the Gates of Yomi, guarded by the Kraken of the Dead. Restore the Eternal Lantern and seal the Parade for good|El último fragmento está en las Puertas de Yomi, custodiado por el Kraken de los Muertos. Restaura la Linterna Eterna y sella el Desfile para siempre
+17|Raiden was born during a thunderstorm and has never stood still since. No one knows if the electricity comes from him or from the clouds that follow him|Raiden nació durante un trueno y nunca más se quedó quieto. Nadie sabe si la electricidad viene de él o de las nubes que lo siguen
+18|Kohaku keeps an ember from the volcano's forge in a little jar. She says the flame has opinions of its own and sometimes they argue|Kohaku guarda una brasa de la forja del volcán en un frasquito. Dice que la llama tiene opinión propia y que, a veces, discute con ella
+19|Fishermen vanished in the seaside cave. Light the braziers to brighten the way and bring the survivors back|Unos pescadores desaparecieron en la gruta junto al mar. Enciende los braseros para iluminar el camino y trae de vuelta a los supervivientes
+20|Beneath the graveyard, the Elder Spirit guards the seventh fragment. The crypt is dark: use the flames to your advantage|Bajo el cementerio, el Espíritu Anciano guarda el séptimo fragmento. La cripta es oscura: usa las llamas a tu favor
+21|The Crimson Samurai forges weapons for the Parade inside the volcano. Put out the cursed lanterns and enter the forge|El Samurái Carmesí forja armas para el Desfile dentro del volcán. Apaga las linternas malditas y entra en la forja
+22|All progress on this profile (coins, heroes, worlds, achievements) will be gone forever. This can't be undone|Todo el progreso de este perfil (monedas, héroes, mundos, logros) desaparecerá para siempre. No se puede deshacer
+23|No one knows how old Obaba is. She knows every yokai by name and treats most of them like naughty grandchildren|Nadie sabe la edad de Obaba. Conoce a cada yokai por su nombre y trata a la mayoría como nietos malcriados
+24|You return to camp with the items and coins you've collected, but the mission won't count as completed|Vuelves al campamento con los objetos y monedas que ya conseguiste, pero la misión no cuenta como completada
+25|Yuki comes from the peaks where the snow never melts. She talks slowly, walks slowly and fights like an avalanche|Yuki viene de los picos donde la nieve nunca se derrite. Habla despacio, camina despacio y lucha como una avalancha
+26|No clock: the horde grows nonstop and a boss shows up every 3 minutes. How long can you last|Sin reloj: la horda crece sin parar y aparece un jefe cada 3 minutos. Cuánto aguantas
+27|A hidden garden where the sakuras never fall. An ancient golden bamboo protects the place|Un jardín escondido donde los sakuras nunca caen. Un bambú dorado ancestral protege el lugar
+28|Every hero has their own story and their own way of fighting. The same heroes work in Swarm|Cada héroe tiene su historia y su forma de luchar. Los mismos héroes sirven en el Enjambre
+29|Surviving one moon unlocks the next. After the Blood Moon come the eclipses, with no limit|Sobrevivir a una luna desbloquea la siguiente. Después de la Luna de Sangre vienen los eclipses, sin límite
+30|A torn map leads to the Tanuki King's lair, full of gold. Careful: everything there is a trap|Un mapa roto lleva a la guarida del Rey Tanuki, llena de oro. Cuidado: todo allí es una trampa
+31|You keep the coins and experience you've earned, but the run won't count as a victory|Te llevas las monedas y la experiencia que ya ganaste, pero la partida no cuenta como victoria
+32|Survive one moon to unlock the next. After the Blood Moon come the eclipses|Sobrevive a una luna para desbloquear la siguiente. Después de la Luna de Sangre vienen los eclipses
+33|Survive the yokai horde for 10 minutes. Quick runs, upgrades every level|Sobrevive 10 minutos a la horda de yokais. Partidas rápidas, mejoras en cada nivel
+34|Scroll: "Whoever falls three times returns to camp, but keeps what they found."|Pergamino: "Quien cae tres veces vuelve al campamento, pero se lleva lo que encontró."
+35|My family hoarded gold for centuries. Today it's finally good for something|Mi familia guardó oro durante siglos. Hoy por fin sirve para algo
+36|Adventure: roll (boot button) to pass through attacks without taking damage|Aventura: rueda (botón de la bota) para atravesar ataques sin recibir daño
+37|Drag to look around. The Lantern fragments hang on the wall|Arrastra para mirar. Los fragmentos de la Linterna se exhiben en la pared
+38|Offer coins for blessings that apply to every run. You have|Ofrece monedas a cambio de bendiciones que valen para todas las partidas. Tienes
+39|Scroll: "The Tanuki King hides his lair behind a torn map."|Pergamino: "El Rey Tanuki esconde su guarida tras un mapa roto."
+40|Adventure: spend enchantment points in the camp's Equipment|Aventura: gasta puntos de encantamiento en el Equipo del campamento
+41|Scroll: "The ancient braziers answer those who carry courage."|Pergamino: "Los braseros antiguos responden a quien lleva valor."
+42|Adventure: enchanted enemies glow purple and drop better items|Aventura: los enemigos encantados brillan morado y sueltan mejores objetos
+43|I was on guard that night. I'll bring every piece back|Yo estaba de guardia aquella noche. Traeré cada pedazo de vuelta
+44|Survive 10 minutes until dawn. Bosses at 4 and 8 minutes|Sobrevive 10 minutos hasta el amanecer. Jefes a los 4 y a los 8 minutos
+45|An iron ball bounces off the screen edges and grows with every hit|Una bola de hierro rebota en los bordes de la pantalla y crece con cada golpe
+46|Adventure: cracked walls hide secret rooms. Hit them|Aventura: las paredes agrietadas esconden salas secretas. Golpéalas
+47|Explore dungeons, solve puzzles, find chests and secret rooms|Explora mazmorras, resuelve enigmas, encuentra cofres y salas secretas
+48|The stars showed me the way. The talismans do the rest|Las estrellas me mostraron el camino. Los talismanes hacen el resto
+49|In the browser, just close this tab. Your progress is saved|En el navegador, solo cierra esta pestaña. Tu progreso está guardado
+50|Scroll: "Cracked walls keep secrets. Hit them."|Pergamino: "Las paredes agrietadas guardan secretos. Golpéalas."
+51|Scroll: "The orbs obey the order painted on the mural."|Pergamino: "Las esferas obedecen el orden pintado en el mural."
+52|You saved me! Careful, the monsters came from that way|¡Me salvaste! Cuidado, los monstruos vinieron por allí
+53|Ice crystals sprout under enemies and slow them down|Cristales de hielo brotan bajo los enemigos y los vuelven lentos
+54|Yokai tracks, a lantern trail… I know where it is|Huellas de yokai, rastro de linterna… ya sé dónde está
+55|Scroll: "Not every wall is a wall. Look for levers."|Pergamino: "No toda pared es pared. Busca palancas."
+56|A row of cutting leaves tears through the ground to the enemy|Una hilera de hojas cortantes rasga el suelo hasta el enemigo
+57|Update downloaded! It kicks in when you return to the menu|¡Actualización descargada! Se aplica cuando vuelvas al menú
+58|Tap the minimap to open the full dungeon map|Toca el minimapa para abrir el mapa completo de la mazmorra
+59|A giant shuriken flies to the enemies and spins back|Un shuriken gigante va hacia los enemigos y vuelve girando
+60|More avatars appear as you unlock more heroes|Aparecen más avatares cuando desbloqueas más héroes
+61|art and music: Ninja Adventure, by Pixel-boy and AAA (CC0|arte y música: Ninja Adventure, de Pixel-boy y AAA (CC0
+62|This change needs a new APK. Tap to download|Este cambio necesita un APK nuevo. Toca para descargar
+63|The trees are watching. Let's give them a good show|Los árboles están mirando. Démosles un buen espectáculo
+64|A fan of kunais toward the nearest enemy|Un abanico de kunais hacia el enemigo más cercano
+65|The horde keeps growing. Hold out until dawn|La horda no para de crecer. Aguanta hasta el amanecer
+66|Tap your cabin, the map table or the merchant|Toca tu cabaña, la mesa de mapas o al mercader
+67|BOOM! Oops. That was an accident. Kidding, it was on purpose|¡BUM! Uy. Fue sin querer. Mentira, fue a propósito
+68|Huge slashes that also release a growing wave|Cortes enormes que también lanzan una onda creciente
+69|Dawn is coming! Hold out 30 more seconds|¡Ya llega el amanecer! Aguanta 30 segundos más
+70|Rare! It runs from you. Catch it to win a bag of coins|¡Raro! Huye de ti. Atrápalo y gana una bolsa de monedas
+71|A random item, with a better chance of Rare or Unique|Un objeto aleatorio, con más probabilidad de Raro o Único
+72|The stage gets dark as night, +20% experience|La fase se vuelve oscura como la noche, +20% de experiencia
+73|Easy, little flame. Now you can burn all you want|Tranquila, llamita. Ahora puedes quemar todo lo que quieras
+74|Grab the souls they drop to level up|Recoge las almas que sueltan para subir de nivel
+75|Night boss defeated! Hold out until dawn|¡Jefe de la noche derrotado! Aguanta hasta el amanecer
+76|Torn map! A secret mission appeared on the map|¡Mapa roto! Apareció una misión secreta en el mapa
+77|The sea gives back everything it takes. Sometimes I help|El mar devuelve todo lo que se lleva. A veces, yo ayudo
+78|Your attacks aim at the nearest enemy on their own|Tus ataques apuntan solos al enemigo más cercano
+79|Stay quiet. I'll handle the rest from back here|Quédense quietos. Yo me encargo del resto desde aquí lejos
+80|I wrote this last night. Exactly like this|Escribí esto anoche. Exactamente así
+81|Hold out 5 minutes to complete it. Changes every day|Aguanta 5 minutos para completarlo. Cambia cada día
+82|The paintings show the orbs lit in this order|Las pinturas muestran las esferas encendidas en este orden
+83|The stock changes after every mission. You have|El inventario cambia después de cada misión. Tienes
+84|Breathe. Demons fear those who are in no hurry|Respira. Los demonios temen a quien no tiene prisa
+85|Come, children. Grandma will set this straight|Vengan, niños. La abuela va a poner orden en esto
+86|Hungry ghost: eats your souls and grows|Fantasma hambriento: se come tus almas y crece
+87|Pulls enemies in before exploding|Atrae a los enemigos antes de explotar
+88|Revive once per run with half health|Revive una vez por partida con la mitad de vida
+89|A colossal beast appeared! It guards a chest|¡Apareció una bestia colosal! Protege un cofre
+90|Merchant 15% cheaper and with 1 extra item|Mercader 15% más barato y con 1 objeto más
+91|Thank you, hero! I'll head back to camp|¡Gracias, héroe! Vuelvo al campamento
+92|Out of ammo! Break vases and defeat enemies|¡Sin munición! Rompe jarrones y derrota enemigos
+93|You spill hot tea wherever you walk|Vas derramando té caliente por donde pasas
+94|Your account levels up by playing both modes|La cuenta sube de nivel jugando ambos modos
+95|Each profile has its own progress. Up to|Cada perfil tiene su propio progreso. Hasta
+96|Huge crystals that freeze completely|Cristales enormes que congelan por completo
+97|Energy orbs that chase enemies|Orbes de energía que persiguen a los enemigos
+98|+1 projectile for weapons that fire several|+1 proyectil en las armas que disparan varios
+99|Each one gives account experience and coins|Cada uno da experiencia de cuenta y monedas
+100|Cold flame. Keeps its distance and shoots ice|Llama fría. Mantiene la distancia y dispara hielo
+101|Defeat a night boss (the 8-minute one|Derrota a un jefe de la noche (el de los 8 minutos
+102|Colossal beast. Take it down to win a chest|Bestia colosal. Derríbala para ganar un cofre
+103|Hehe. Let's play with them for a bit|Jeje. Vamos a jugar un poquito con ellos
+104|Low: no shadows, for simple phones|Bajo: sin sombras, para móviles sencillos
+105|Smell the rain? That's me coming|¿Hueles la lluvia? Soy yo llegando
+106|Three balls that grow into giants|Tres bolas que crecen hasta volverse gigantes
+107|Golden key! Take it to the locked door|¡Llave dorada! Llévala a la puerta cerrada
+108|Build houses in the Village for them to live in|Construye casas en la Aldea para que vivan
+109|Sea ghost. Throws three drops of water|Fantasma del mar. Lanza tres gotas de agua
+110|Fast and balanced. The 3rd strike knocks back|Rápida y equilibrada. El 3.er golpe empuja
+111|Survive the previous world to unlock|Sobrevive al mundo anterior para desbloquear
+112|+2 shurikens that bounce nonstop|+2 shurikens que rebotan sin parar
+113|Throws bombs that explode where they land|Lanza bombas que explotan donde caen
+114|Fireballs hunt enemies and explode|Bolas de fuego cazan enemigos y explotan
+115|Graphics adjusted to run smoother|Gráficos ajustados para ir más fluido
+116|Die again? Been there. Didn't like it|¿Morir otra vez? Ya lo hice. No me gustó
+117|I thought I'd never get out… thank you|Pensé que nunca saldría de aquí… gracias
+118|The storm has passed. Around here, at least|La tormenta pasó. Por aquí, al menos
+119|High: sharp shadows and more resolution|Alto: sombras nítidas y más resolución
+120|Calm and precise. Draws souls from afar|Tranquila y certera. Atrae almas de lejos
+121|Break jars: they hold food and items|Rompe jarrones: tienen comida y objetos
+122|Crouches and pounces. Get out of the way|Se agacha y salta. Apártate
+123|A giant coin falls from the sky and explodes|Una moneda gigante cae del cielo y explota
+124|+12% speed and quick roll|+12% de velocidad y rodada rápida
+125|Higher Threats give stronger items|Amenazas mayores dan objetos más fuertes
+126|Drag on the map to choose the spot|Arrastra en el mapa para elegir el lugar
+127|May this peace last longer than the last one|Que esta paz dure más que la anterior
+128|Survive the parade of a hundred demons|Sobrevive al desfile de los cien demonios
+129|Tap a piece of furniture to move or store it|Toca un mueble para moverlo o guardarlo
+130|+15% experience and +10% coins|+15% de experiencia y +10% de monedas
+131|Amulet! All souls come to you|¡Amuleto! Todas las almas vienen a ti
+132|Artifacts recharge 20% faster|Los artefactos se recargan un 20% más rápido
+133|Twice the kunais, piercing everything|El doble de kunais, atravesándolo todo
+134|Takes 60% less damage for 5 seconds|Recibe 60% menos daño durante 5 segundos
+135|Everything 25% faster, including you|Todo un 25% más rápido, incluido tú
+136|+15% pickup range per level|+15% de alcance de recogida por nivel
+137|+3 flames that heal you on hit|+3 llamas que te curan al acertar
+138|Last 15 minutes in Endless Mode|Aguanta 15 minutos en el Modo Infinito
+139|Last 30 minutes in Endless Mode|Aguanta 30 minutos en el Modo Infinito
+140|Cold is just a feeling. So is fear|El frío es solo una sensación. El miedo también
+141|One more piece. The light is coming back|Un pedazo más. La luz está volviendo
+142|Dawn! You survived the night|¡Amaneció! Sobreviviste a la noche
+143|I'll get there before them. I always do|Llego antes que ellos. Siempre llego
+144|Hm. After this, rice balls|Hm. Después de esto, bolitas de arroz
+145|Reloads weapons 10% faster|Recarga las armas un 10% más rápido
+146|Touch the orbs in the mural's order|Toca las esferas en el orden del mural
+147|Super fast, with a chance to crit|Rapidísimo, con probabilidad de crítico
+148|The potion recharges 30% faster|La poción se recarga un 30% más rápido
+149|Hourglass! Enemies are frozen|¡Reloj de arena! Los enemigos se congelaron
+150|Hot tea, calm spirit. Let's go|Té caliente, espíritu en calma. Vamos
+151|Skeleton that sometimes puts itself back together|Esqueleto que a veces se rearma
+152|Lots of health and armor, slower|Mucha vida y armadura, más lento
+153|Wrong order! The orbs went out|¡Orden incorrecto! Las esferas se apagaron
+154|Beat any world on the Full Moon|Vence cualquier mundo en Luna Llena
+155|-
+156|-
+157|-
+158|−7% weapon cooldown|−7% de tiempo de recarga de las armas
+159|+12% experience and more items|+12% de experiencia y más objetos
+160|+35% range to collect souls|+35% de alcance para recoger almas
+161|The Eternal Lantern has been restored|La Linterna Eterna ha sido restaurada
+162|The oldest priestess in the valley|La sacerdotisa más anciana del valle
+163|Artifacts recharge faster|Los artefactos se recargan más rápido
+164|The leaves are singing again|Las hojas vuelven a cantar
+165|Lantern Fragment recovered|Fragmento de la Linterna recuperado
+166|Slow and armored. +50% coins|Lenta y blindada. +50% de monedas
+167|Very tough, a little slow|Muy resistente, un poco lenta
+168|Twice the fish, and they come back|El doble de peces, y vuelven
+169|Dad is going to be furious. Good|Papá se va a poner furioso. Qué bien
+170|The princess who ran away from the castle|La princesa que huyó del castillo
+171|Even stronger than the red one|Aún más fuerte que el rojo
+172|Aka-samurai, the Crimson Giant|Aka-samurai, el Gigante Carmesí
+173|Reach level 30 in a run|Llega al nivel 30 en una partida
+174|Clink. Clink. Time to work|Clinc. Clinc. Hora de trabajar
+175|Double cut: strikes twice|Corte doble: golpea dos veces
+176|Croak! I mean… get ready|¡Croac! Quiero decir… prepárense
+177|Defeat 2,000 enemies in total|Derrota 2.000 enemigos en total
+178|It's locked. Find the key|Está cerrada. Encuentra la llave
+179|My bones creaked with joy|Mis huesos crujieron de alegría
+180|The knight from distant lands|El caballero de tierras lejanas
+181|The monk who never raises his voice|El monje que nunca alza la voz
+182|Roll recharges faster|La rodada se recarga más rápido
+183|A giant coin falls and explodes|Una moneda gigante cae y explota
+184|A huge shuriken flies out and back|Un shuriken enorme va y vuelve
+185|Beat the Lantern Graveyard|Vence el Cementerio de las Linternas
+186|Beat a world on the Blood Moon|Vence un mundo en Luna de Sangre
+187|-
+188|+1 orb and pierces +1 enemy|+1 orbe y atraviesa +1 enemigo
+189|+1 reroll per run|+1 cambio de opciones por partida
+190|+2 bigger, stronger fūmas|+2 fūmas más grandes y fuertes
+191|+4 bolts that jump much further|+4 rayos que saltan mucho más
+192|The mage who talks to fire|La maga que habla con el fuego
+193|Complete an Adventure mission|Completa una misión de la Aventura
+194|Slowly heals you in an area|Te cura poco a poco en un área
+195|Ambush! Survive 3 waves|¡Emboscada! Sobrevive a 3 oleadas
+196|Spin faster and further|Giran más rápido y más lejos
+197|Rogue ninja who throws kunais|Ninja renegado que lanza kunais
+198|New difficulty unlocked here|Nueva dificultad desbloqueada aquí
+199|Wisdom: +20% experience|Sabiduría: +20% de experiencia
+200|Tap to restart and apply|Toca para reiniciar y aplicar
+201|Speed +80% for 4 seconds|Velocidad +80% durante 4 segundos
+202|Beat Yomi, the Land of the Dead|Vence Yomi, la Tierra de los Muertos
+203|+4 flames and bigger explosions|+4 llamas y explosiones mayores
+204|Attracts coins and items from afar|Atrae monedas y objetos de lejos
+205|Five bolts strike the enemies|Cinco rayos caen sobre los enemigos
+206|Destroy the cursed lanterns|Destruye las linternas malditas
+207|Two ninjas fight by your side|Dos ninjas luchan a tu lado
+208|Eternal Lantern Fragments|Fragmentos de la Linterna Eterna
+209|Hi-no-tama, the Ancestral Flame|Hi-no-tama, la Llama Ancestral
+210|Cursed katana that burns|Katana maldita que quema
+211|One less tide of darkness|Una marea menos de oscuridad
+212|A secret passage has opened|Se abrió un pasaje secreto
+213|+10 max health per level|+10 de vida máxima por nivel
+214|+2 fish that swim further|+2 peces que nadan más lejos
+215|+3 orbs that pierce everything|+3 orbes que lo atraviesan todo
+216|+5% experience per level|+5% de experiencia por nivel
+217|The last guardian of the Lantern|La última guardiana de la Linterna
+218|Well-behaved now, aren't we|Ahora se portan bien, ¿verdad
+219|Each bomb drops four more|Cada bomba suelta cuatro más
+220|Hopping mushroom. Weak|Hongo saltarín. Debilucho
+221|Freezes nearby enemies|Congela a los enemigos cercanos
+222|Eternal Lantern Fragment|Fragmento de la Linterna Eterna
+223|Bigger melee strikes|Golpes cuerpo a cuerpo más grandes
+224|Armored slug. Slow and tough|Babosa blindada. Lenta y dura
+225|Half health, +50% damage|Mitad de vida, +50% de daño
+226|No opponent is invincible|Ningún oponente es invencible
+227|Numa-gama, the Swamp Toad|Numa-gama, el Sapo del Pantano
+228|The bolt jumps to a neighbor|El rayo salta a un vecino
+229|An eye that spits fire from afar|Ojo que escupe fuego desde lejos
+230|Slowly heals all the time|Se cura despacio todo el tiempo
+231|A golden tanuki! Catch it|¡Un tanuki dorado! Atrápalo
+232|Ō-karasu, the Blizzard Tengu|Ō-karasu, el Tengu de la Ventisca
+233|+1 shuriken and +3 bounces|+1 shuriken y +3 rebotes
+234|+4% speed per level|+4% de velocidad por nivel
+235|The potion is still refilling|La poción aún se está llenando
+236|Now open the locked door|Ahora abre la puerta cerrada
+237|Complete 10 daily challenges|Completa 10 desafíos del día
+238|Huge, slow, takes anything|Enorme, lento, lo aguanta todo
+239|Enter the portal to go back|Entra en el portal para volver
+240|Finally, a good excuse|Por fin una buena excusa
+241|Earn 5,000 coins in total|Gana 5.000 monedas en total
+242|Winter goo, tougher|Baba del invierno, más dura
+243|Kin-ō, the Golden Tanuki King|Kin-ō, el Rey Tanuki Dorado
+244|Potion refills 10% faster|La poción se llena un 10% más rápido
+245|Your progress is already saved|Tu progreso ya está guardado
+246|An older, angrier kappa|Un kappa más viejo y enfadado
+247|Beat Yomi on the Blood Moon|Vence Yomi en Luna de Sangre
+248|Beat a world on the Full Moon|Vence un mundo en Luna Llena
+249|You already have this building|Ya tienes esta construcción
+250|Yomi-dako, the Kraken of Yomi|Yomi-dako, el Kraken de Yomi
+251|Yuki-nyūdō, the Glacial Goo|Yuki-nyūdō, la Baba Glacial
+252|25% bigger area and +5 damage|Área 25% mayor y +5 de daño
+253|% chance of 3 projectiles|% de probabilidad de 3 proyectiles
+254|% chance of triple damage|% de probabilidad de daño triple
+255|+1 flame and huge explosion|+1 llama y explosión enorme
+256|+2 bounces and +2 damage|+2 rebotes y +2 de daño
+257|+3 damage and huge puddles|+3 de daño y charcos enormes
+258|Ao-samurai, the Blue Giant|Ao-samurai, el Gigante Azul
+259|The puddles also heal you|Los charcos también te curan
+260|Update ready: version|Actualización lista: versión
+261|Complete 3 daily challenges|Completa 3 desafíos del día
+262|Precise strikes under the moon|Golpes certeros bajo la luna
+263|Hitotsu-oni, the Cyclops Oni|Hitotsu-oni, el Oni Cíclope
+264|Garden of Eternal Sakuras|Jardín de los Sakuras Eternos
+265|More damage and faster cooldown|Más daño y recarga rápida
+266|New app available|Nueva aplicación disponible
+267|The fighter from the rice village|El luchador de la aldea del arroz
+268|Older, more accurate eye|Ojo más viejo y certero
+269|Tough. 15% less damage|Resistente. 15% menos daño

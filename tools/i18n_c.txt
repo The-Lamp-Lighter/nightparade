@@ -1,0 +1,379 @@
+700|Torii portal|Portal torii
+701|Resurrection|Resurrección
+702|Quit game|Salir del juego
+703|Ice Slime|Slime Helado
+704|You retreated…|Te retiraste…
+705|chests opened|cofres abiertos
+706|new frame|nuevo marco
+707|-
+708|to level|para el nivel
+709|time played|tiempo jugado
+710|% coins|% de monedas
+711|+1 shuriken|+1 shuriken
+712|+10 damage|+10 de daño
+713|+2 crystals|+2 cristales
+714|+8% damage|+8% de daño
+715|Camp|Campamento
+716|Ninja Bomb|Bomba Ninja
+717|Light Boots|Botas Ligeras
+718|Buildings|Construcciones
+719|Account level|Nivel de cuenta
+720|Difficulty|Dificultad
+721|Equipment|Equipo
+722|Stored: +|Guardado: +
+723|-
+724|Coins +50%|Monedas +50%
+725|In Adventure|En la Aventura
+726|Long night|Noche larga
+727|Nine Tails|Nueve Colas
+728|New profile|Nuevo perfil
+729|Persistent|Persistente
+730|Unique power|Poder único
+731|Regeneration|Regeneración
+732|Ricochet|Rebota
+733|Priestess|Sacerdotisa
+734|Your arsenal|Tu arsenal
+735|Change name|Cambiar nombre
+736|Swift Wind|Viento Veloz
+737|Snowy Village|Aldea Nevada
+738|Account XP|XP de cuenta
+739|villagers · 🏠|aldeanos · 🏠
+740|this profile|este perfil
+741|highest level|nivel más alto
+742|new title|nuevo título
+743|per shot|por disparo
+744|s · power ×|s · fuerza ×
+745|upgrading costs|mejorar cuesta
+746|beaten up to|vencido hasta
+747|Ranged|A distancia
+748|+1 crystal|+1 cristal
+749|+1 damage|+1 de daño
+750|+2 damage|+2 de daño
+751|+25 coins|+25 monedas
+752|+3 damage|+3 de daño
+753|+4 damage|+4 de daño
+754|+5 damage|+5 de daño
+755|+6 damage|+6 de daño
+756|Longbow|Arco Largo
+757|Pitch Black|Oscuridad Total
+758|Green bed|Cama verde
+759|Achievements|Logros
+760|Built|Construido
+761|Off|Desactivados
+762|Unlock|Abrir
+763|Discipline|Disciplina
+764|Store (+|Guardar (+
+765|Enemies +|Enemigos +
+766|-
+767|Living legend|Leyenda viva
+768|Low table|Mesa baja
+769|Thousand Kunais|Mil Kunais
+770|Blue Ninja|Ninja Azul
+771|New hero|Nuevo héroe
+772|Bigger wave|Onda mayor
+773|Piercing|Perforación
+774|Scroll|Pergamino
+775|Needs|Necesita
+776|Salamander|Salamandra
+777|Your avatar|Tu avatar
+778|Your cabin|Tu cabaña
+779|-
+780|Fūma Typhoon|Tifón Fūma
+781|Speed|Velocidad
+782|Full health|Vida llena
+783|Vitality|Vitalidad
+784|You fell…|Caíste…
+785|automatic|automático
+786|starts with|empieza con
+787|-
+788|✦ Secrets|✦ Secretos
+789|% damage|% de daño
+790|% of damage|% del daño
+791|+2 flames|+2 llamas
+792|Abandon|Abandonar
+793|Artifacts|Artefactos
+794|Pierces|Atraviesa
+795|Stool|Taburete
+796|Bestiary|Bestiario
+797|Blue bed|Cama azul
+798|Cherry tree|Cerezo
+799|Completed|Completado
+800|Achievement|Logro
+801|Build|Construir
+802|Continue|Continuar
+803|Decoration|Decoración
+804|Off|Desactivada
+805|Salvage|Desmontar
+806|Awaken|Despertar
+807|Lasts longer|Dura más
+808|Chosen|Elegido
+809|Exorcist|Exorcista
+810|Explored|Explorado
+811|Explosive|Explosivo
+812|Stove|Fogón
+813|Drawers|Cajonera
+814|-
+815|-
+816|Full Moon|Luna Llena
+817|Lamp|Lámpara
+818|NEW WEAPON|NUEVA ARMA
+819|NEW ITEM|NUEVO OBJETO
+820|Objectives|Objetivos
+821|Green Oni|Oni Verde
+822|Spring|Primavera
+823|Fern|Helecho
+824|Shrine|Santuario
+825|Tall vase|Jarrón alto
+826|completed|completado
+827|and returns|y devuelve
+828|evolutions|evoluciones
+829|per hit|por golpe
+830|-
+831|+1 bomb|+1 bomba
+832|+1 flame|+1 llama
+833|+1 kunai|+1 kunai
+834|+1 fish|+1 pez
+835|Alchemy|Alquimia
+836|Apprentice|Aprendiz
+837|Armor|Armadura
+838|Artifact|Artefacto
+839|Adventure|Aventura
+840|Flag|Bandera
+841|Brazier|Brasero
+842|Cancel|Cancelar
+843|Crimson|Carmesí
+844|Hut|Choza
+845|Acct Lv|Cuenta Nv
+846|Give up|Rendirse
+847|Detective|Detective
+848|EVOLUTION|EVOLUCIÓN
+849|Push|Empujón
+850|Equipped|Equipado
+851|Choose|Elegir
+852|Flip|Voltear
+853|Thorns|Espinas
+854|Smithy|Herrería
+855|-
+856|Greed|Codicia
+857|-
+858|Amazing|Increíble
+859|Enemies|Enemigos
+860|Free|Liberar
+861|New Moon|Luna Nueva
+862|Merchant|Mercader
+863|-
+864|-
+865|Pine tree|Pino
+866|Armchair|Sillón
+867|Princess|Princesa
+868|-
+869|No name|Sin nombre
+870|Your name|Tu nombre
+871|Shuriken|Shuriken
+872|-
+873|-
+874|Locked|Bloqueado
+875|Traveler|Viajero
+876|-
+877|You have|Tienes
+878|with a home|con casa
+879|-
+880|in combo|en combo
+881|homeless|sin casa
+882|change ▸|cambiar ▸
+883|+1 fūma|+1 fūma
+884|+1 bolt|+1 rayo
+885|Light|Encender
+886|Range|Alcance
+887|Bush|Arbusto
+888|Cabinet|Armario
+889|Chair|Silla
+890|Hunter|Cazador
+891|Place|Colocar
+892|Start|Empezar
+893|Buy|Comprar
+894|Bought|Compraste
+895|Cuirass|Coraza
+896|Critical|Crítico
+897|Returns|Devuelve
+898|Devotion|Devoción
+899|Eclipse|Eclipse
+900|Pushes|Empuja
+901|Equip|Equipar
+902|Shelf|Estante
+903|Mat|Esterilla
+904|Fortune|Fortuna
+905|Immortal|Inmortal
+906|Winter|Invierno
+907|-
+908|On|Activados
+909|Fighter|Luchador
+910|Axe|Hacha
+911|Hammer|Martillo
+912|Backpack|Mochila
+913|Frame|Marco
+914|-
+915|Onigiri|Onigiri
+916|Thatched hut|Cabaña de paja
+917|Cooldown|Recarga
+918|Clock|Reloj
+919|Samurai|Samurái
+920|Simple|Sencillo
+921|-
+922|Vampire|Vampiro
+923|Sold|Vendido
+924|health|de vida
+925|yours is|el tuyo es
+926|-
+927|% more|% más
+928|Houses|Alberga
+929|Sharp|Afilado
+930|Villager|Aldeano
+931|Threat|Amenaza
+932|Delete|Borrar
+933|-
+934|-
+935|-
+936|-
+937|Avatar|Avatar
+938|-
+939|Barrel|Barril
+940|Bronze|Bronce
+941|Cabin|Cabaña
+942|Bosses|Jefes
+943|Dresser|Cómoda
+944|Later|Después
+945|-
+946|Swarm|Enjambre
+947|-
+948|Sword|Espada
+949|Space|Espacio
+950|Close|Cerrar
+951|-
+952|Heroes|Héroes
+953|-
+954|-
+955|Katana|Katana
+956|-
+957|-
+958|Kunais|Kunais
+959|On|Activada
+960|-
+961|-
+962|-
+963|Coins|Monedas
+964|Max|Máximo
+965|Furniture|Muebles
+966|Music|Música
+967|Options|Opciones
+968|Autumn|Otoño
+969|Pagoda|Pagoda
+970|Depart|Partir
+971|Profile|Perfil
+972|Profiles|Perfiles
+973|Plant|Planta
+974|Ready|Listo
+975|-
+976|Burst|Ráfaga
+977|Save|Guardar
+978|-
+979|-
+980|Temple|Templo
+981|-
+982|Change|Cambiar
+983|Title|Título
+984|Back|Volver
+985|Volcano|Volcán
+986|villager|aldeano
+987|-
+988|max|máximo
+989|-
+990|title|título
+991|Tree|Árbol
+992|📦 Chests|📦 Cofres
+993|Open|Abrir
+994|Now|Ahora
+995|-
+996|Armor|Armad
+997|Shoots|Dispara
+998|Bamboo|Bambú
+999|Bomb|Bomba
+1000|Ember|Brasa
+1001|Boss|Jefe
+1002|-
+1003|Common|Común
+1004|-
+1005|Talk|Hablar
+1006|Stay|Quedarse
+1007|Power|Fuerza
+1008|Futon|Futón
+1009|-
+1010|Globe|Globo
+1011|Hero|Héroe
+1012|Items|Objetos
+1013|Jar|Jarrón
+1014|Play|Jugar
+1015|-
+1016|-
+1017|Spear|Lanza
+1018|Lunar|Lunar
+1019|Monk|Monje
+1020|Move|Mover
+1021|World|Mundo
+1022|Medium|Medio
+1023|LEVEL|NIVEL
+1024|Level|Nivel
+1025|-
+1026|-
+1027|Pause|Pausa
+1028|Stone|Piedra
+1029|Sign|Cartel
+1030|Power|Poder
+1031|Potion|Poción
+1032|Silver|Plata
+1033|Pull|Tirar
+1034|Slime|Slime
+1035|Luck|Suerte
+1036|Tent|Tienda
+1037|-
+1038|Touch|Tocar
+1039|Swift|Veloz
+1040|Summer|Verano
+1041|Vigor|Vigor
+1042|-
+1043|level|nivel
+1044|Unique|Único
+1045|High|Alto
+1046|Beyond|Más allá
+1047|Bow|Arco
+1048|Weapon|Arma
+1049|Auto|Auto
+1050|Heal|Cura
+1051|Damage|Daño
+1052|Focus|Foco
+1053|Fire|Fuego
+1054|-
+1055|Ice|Hielo
+1056|-
+1057|-
+1058|Igloo|Iglú
+1059|-
+1060|Low|Bajo
+1061|Map|Mapa
+1062|Menu|Menú
+1063|-
+1064|-
+1065|Lv 1|Nv 1
+1066|Gold|Oro
+1067|Rare|Raro
+1068|Quit|Salir
+1069|Use|Usar
+1070|Vase|Jarrón
+1071|Health|Vida
+1072|Village|Aldea
+1073|-
+1074|chests|cofres
+1075|CHEST|COFRE
+1076|Chest|Cofre
+1077|No|No
+1078|Magnet|Imán

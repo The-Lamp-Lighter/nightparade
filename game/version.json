@@ -1,12 +1,12 @@
 {
- "version": "1.5.0",
+ "version": "1.6.0",
  "apk": 2,
  "notes": "Vila no acampamento: construa casas, loja, templo e mais com os aldeões que você salvar. Decore sua cabana. Mapa mostra o quanto você explorou.",
  "apkUrl": "https://github.com/The-Lamp-Lighter/nightparade/releases/latest",
  "files": {
   "index.html": {
-   "h": "34e886e1e4e3c84f",
-   "s": 2493485
+   "h": "3a8d231c1054567d",
+   "s": 2617368
   },
   "music/amb_wind.ogg": {
    "h": "2de6ab86ed8863cc",

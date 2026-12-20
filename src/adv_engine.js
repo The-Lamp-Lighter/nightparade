@@ -208,6 +208,7 @@ function advKill(e){e.dead=true;A.kills++;sfxA('kill');A.hs=Math.max(A.hs||0,e.b
 function advDrop(k,x,y,v){A.LOOT.push({k,x:x+rnd(-4,4),y:y+rnd(-4,4),v,t:0,vy:-40,z:0})}
 function advLoot(it,x,y){A.LOOT.push({k:'item',it,x,y,t:0,z:0,vy:-60});if(it.r===2)sfxA('uniq');else if(it.r===1)sfxA('rare')}
 /* ---------- objetivos ---------- */
+const STEPSHORT={braziers:'Braseiros',plates:'Placas de pressão',orbs:'Esferas',key:'Chave dourada',spawners:'Lanternas malditas',rescue:'Aldeões',ambush:'Emboscada',boss:'Guardião'};
 const STEPTXT={braziers:'Acenda os braseiros',plates:'Pise em todas as placas',orbs:'Toque as esferas na ordem do mural',key:'Encontre a chave dourada',spawners:'Destrua as lanternas malditas',rescue:'Liberte os aldeões',ambush:'Sobreviva à emboscada',boss:'Derrote o guardião'};
 function curStep(){const L=A.L;return L.steps[L.step]}
 function updObjective(){const s=curStep();if(!s){A.msg='Entre no portal para voltar';return}A.msg=s.k==='key'&&A.P&&A.P.keys>0?'Abra a porta trancada':STEPTXT[s.k]+(s.need>1?` (${s.n}/${s.need})`:'');const el=$('aobj');if(el)el.textContent=A.msg}

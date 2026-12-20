@@ -1,0 +1,78 @@
+Você caiu! Restam 1 vida|You fell! 1 life left|¡Caíste! Te queda 1 vida
+Você caiu! Restam 2 vidas|You fell! 2 lives left|¡Caíste! Te quedan 2 vidas
+1 ponto de encantamento|1 enchantment point|1 punto de encantamiento
+2 pontos de encantamento|2 enchantment points|2 puntos de encantamiento
+1 novo|1 new|1 nuevo
+2 novos|2 new|2 nuevos
+1 golpe no combo|1-hit combo|1 golpe en combo
+2 golpes no combo|2-hit combo|2 golpes en combo
+1 ponto|1 point|1 punto
+2 pontos|2 points|2 puntos
+Abriga 1 aldeão|Houses 1 villager|Alberga 1 aldeano
+Abriga 2 aldeões|Houses 2 villagers|Alberga 2 aldeanos
+1 aldeão a caminho do acampamento|1 villager on the way to camp|1 aldeano camino al campamento
+2 aldeões a caminho do acampamento|2 villagers on the way to camp|2 aldeanos camino al campamento
+4 de 22 liberados|4 of 22 unlocked|4 de 22 desbloqueados
+0 de 31|0 of 31|0 de 31
+aldeões|villagers|aldeanos
+aldeão|villager|aldeano
+moedas|coins|monedas
+moeda|coin|moneda
+vidas|lives|vidas
+vida|health|vida
+dano|damage|daño
+inimigos|enemies|enemigos
+inimigo|enemy|enemigo
+pontos|points|puntos
+ponto|point|punto
+% de experiência|% experience|% de experiencia
+de experiência|experience|de experiencia
+experiência|experience|experiencia
+% mais inimigos|% more enemies|% más enemigos
+o Espírito Ancião|the Elder Spirit|el Espíritu Anciano
+o Kraken de Yomi|the Kraken of Yomi|el Kraken de Yomi
+o Monge do Mar|the Sea Monk|el Monje del Mar
+o Rei dos Tengus|King of the Tengus|el Rey de los Tengus
+o Sapo do Pântano|the Swamp Toad|el Sapo del Pantano
+o Tengu da Nevasca|the Blizzard Tengu|el Tengu de la Ventisca
+o Gigante Azul|the Blue Giant|el Gigante Azul
+o Gigante Carmesim|the Crimson Giant|el Gigante Carmesí
+a Chama Ancestral|the Ancestral Flame|la Llama Ancestral
+o Bambu Ancestral|the Ancestral Bamboo|el Bambú Ancestral
+o Rei Tanuki Dourado|the Golden Tanuki King|el Rey Tanuki Dorado
+o Grande Tanuki|the Great Tanuki|el Gran Tanuki
+o Sapo Gigante|the Giant Toad|el Sapo Gigante
+a Gosma Glacial|the Glacial Goo|la Baba Glacial
+o Oni Ciclope|the Cyclops Oni|el Oni Cíclope
+o Oni Sombrio|the Dark Oni|el Oni Sombrío
+Braseiros|Braziers|Braseros
+Placas de pressão|Pressure plates|Placas de presión
+Esferas|Orbs|Esferas
+Chave dourada|Golden key|Llave dorada
+Lanternas malditas|Cursed lanterns|Linternas malditas
+Emboscada|Ambush|Emboscada
+Guardião|Guardian|Guardián
+Sim|Yes|Sí
+Idioma|Language|Idioma
+Escolha o idioma|Choose your language|Elige el idioma
+Você pode trocar depois em Opções|You can change it later in Options|Puedes cambiarlo luego en Opciones
+de vida|health|de vida
+de dano|damage|de daño
+Aldeões|Villagers|Aldeanos
+AVENTURA|ADVENTURE|AVENTURA
+ENXAME|SWARM|ENJAMBRE
+Peixe-voador|Flying fish|Pez volador
+Kappas|Kappas|Kappas
+amanheceres|dawns|amaneceres
+chefes|bosses|jefes
+defesa|defense|defensa
+derrotados|defeated|derrotados
+partidas|runs|partidas
+segredos|secrets|secretos
+sobreviveu|survived|sobrevivió
+tempo|time|tiempo
+veloc.|speed|veloc.
+1 morador|1 resident|1 habitante
+2 moradores|2 residents|2 habitantes
+moradores|residents|habitantes
+Como quer ser chamado?|What should we call you?|¿Cómo te llamamos?

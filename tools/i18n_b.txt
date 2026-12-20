@@ -1,0 +1,430 @@
+270|Bounces between enemies|Rebota entre enemigos
+271|Takeoni, the Ancestral Bamboo|Takeoni, el Bambú Ancestral
+272|Three rows and +5 damage|Tres hileras y +5 de daño
+273|A circle of will-o'-wisps|Un círculo de fuegos fatuos
+274|Beat a world in an Eclipse|Vence un mundo en un Eclipse
+275|15% bigger area and more damage|Área 15% mayor y más daño
+276|The ember liked it. So did I|A la brasa le gustó. A mí también
+277|The ninja of eternal snow|La ninja de las nieves eternas
+278|Releases little ones on death|Al morir, suelta crías
+279|Flames that hunt on their own|Llamas que cazan solas
+280|Snake that slithers toward you|Serpiente que ondula hacia ti
+281|Starts with 2 extra weapons|Empieza con 2 armas extra
+282|Starts with an extra life|Empieza con una vida extra
+283|Defeat 6 bosses in total|Derrota 6 jefes en total
+284|Two coins and +20 damage|Dos monedas y +20 de daño
+285|Find a secret room|Encuentra una sala secreta
+286|Zigzagging lantern|Linterna que zigzaguea
+287|Unlock all 22 heroes|Desbloquea los 22 héroes
+288|Moving — drag on the map|Moviendo — arrastra en el mapa
+289|Catch 10 golden tanukis|Atrapa 10 tanukis dorados
+290|Pulls souls from very far|Atrae almas desde muy lejos
+291|Steals health on every kill|Roba vida con cada baja
+292|Survive until dawn|Sobrevive hasta el amanecer
+293|Tengu-ō, King of the Tengus|Tengu-ō, el Rey de los Tengus
+294|Beat 3 different worlds|Vence 3 mundos diferentes
+295|Beat the Temple of Leaves|Vence el Templo de las Hojas
+296|in Swarm, Heroes screen|en el Enjambre, pantalla de Héroes
+297|Ō-bake, the Elder Spirit|Ō-bake, el Espíritu Anciano
+298|Ō-tanuki, the Great Tanuki|Ō-tanuki, el Gran Tanuki
+299|+0.5 health per second|+0,5 de vida por segundo
+300|+1 enchantment point|+1 punto de encantamiento
+301|+10% coins per level|+10% de monedas por nivel
+302|+2 kunais, pierce +1|+2 kunais, atraviesan +1
+303|+2 bolts and extra jumps|+2 rayos y saltos extra
+304|The legend lives another day|La leyenda vive un día más
+305|Angry bamboo shoot|Brote de bambú enfadado
+306|Red-tiled house|Casa de tejas rojas
+307|Daily challenge complete|Desafío del día completado
+308|Find the golden key|Encuentra la llave dorada
+309|Evolve 15 weapons in total|Evoluciona 15 armas en total
+310|Slow, strong and piercing|Lento, fuerte y atraviesa
+311|Very fast, little health|Muy rápida, poca vida
+312|New record in this world|Nuevo récord en este mundo
+313|Huge wave and +5 damage|Onda enorme y +5 de daño
+314|Slowly restores health|Recupera vida poco a poco
+315|Recover the 8 fragments|Recupera los 8 fragmentos
+316|Quick as a firefly|Rápida como una luciérnaga
+317|Snowy silence. Beautiful|Silencio de nieve. Bonito
+318|Crow tengu, faster|Tengu cuervo, más rápido
+319|Elegant, swift vampire|Vampiro elegante y veloz
+320|Beat Umibōzu Beach|Vence la Playa del Umibōzu
+321|Yomi, the Land of the Dead|Yomi, la Tierra de los Muertos
+322|on the way to camp|camino al campamento
+323|−3% cooldown per level|−3% de recarga por nivel
+324|+1 crystal and +5 damage|+1 cristal y +5 de daño
+325|Shoots one more arrow|Dispara una flecha más
+326|Rice ball. Now|Bolita de arroz. Ahora
+327|Orange-roofed house|Casa de tejado naranja
+328|Case closed. Next|Caso cerrado. Siguiente
+329|Lantern Graveyard|Cementerio de las Linternas
+330|Buy for 2,500 coins|Compra por 2.500 monedas
+331|Golden Tanuki's Lair|Guarida del Tanuki Dorado
+332|Defeat 10,000 enemies|Derrota 10.000 enemigos
+333|Defeat 50,000 enemies|Derrota 50.000 enemigos
+334|Explosions everywhere|Explosiones por todas partes
+335|Kuro-oni, the Dark Oni|Kuro-oni, el Oni Sombrío
+336|Light. +5% speed|Ligero. +5% de velocidad
+337|Fast, fragile bat|Murciélago rápido y frágil
+338|Very good. Now, tea|Muy bien. Ahora, el té
+339|The night boss has arrived|Llegó el jefe de la noche
+340|The golden tanuki got away…|El tanuki dorado huyó…
+341|The kappas have surrounded you|Los kappas te rodearon
+342|Catch a golden tanuki|Atrapa un tanuki dorado
+343|Burns enemies up close|Quema a los enemigos pegados
+344|Burns whoever comes close|Quema a quien se acerca
+345|Triggers more often|Sale con más frecuencia
+346|Three arrows at once|Tres flechas a la vez
+347|One eye, lots of rage|Un solo ojo, mucha rabia
+348|A flock of bats|Una bandada de murciélagos
+349|Umibōzu, the Sea Monk|Umibōzu, el Monje del Mar
+350|Beat the Moonlit Rice Field|Vence el Arrozal a la Luz de la Luna
+351|Beat the Bamboo Grove|Vence el Bosque de Bambú
+352|You survived the night|Sobreviviste a la noche
+353|fled into the darkness…|huyó a la oscuridad…
+354|% crit chance|% de probabilidad de crítico
+355|+10% weapon area|+10% de área de las armas
+356|The lanterns have awakened|Las linternas despertaron
+357|Completed up to Threat|Completada hasta la Amenaza
+358|Also slashes behind|También corta hacia atrás
+359|Wide, powerful slash|Corte amplio y poderoso
+360|Defeat 1,000 enemies|Derrota 1.000 enemigos
+361|Waking the yokai…|Despertando a los yokais…
+362|Find a Unique item|Encuentra un objeto Único
+363|Gains more experience|Gana más experiencia
+364|Lantern Keeper|Guardián de las Linternas
+365|High damage, little health|Mucho daño, poca vida
+366|Medium: shadows and lights|Medio: sombras y luces
+367|Not a single arrow wasted|Ninguna flecha perdida
+368|The detective of the shadows|El detective de las sombras
+369|That was fun. Again|Qué divertido. Otra vez
+370|Seal of a Thousand Spirits|Sello de los Mil Espíritus
+371|You rose again|Te levantaste de nuevo
+372|% of damage per second|% del daño por segundo
+373|% less damage taken|% menos daño recibido
+374|+1 bomb and +8 damage|+1 bomba y +8 de daño
+375|+1 flame and +2 damage|+1 llama y +2 de daño
+376|+1 flame and +6 damage|+1 llama y +6 de daño
+377|+1 kunai and +3 damage|+1 kunai y +3 de daño
+378|+1 orb, pierces +1|+1 orbe, atraviesa +1
+379|+5% damage per level|+5% de daño por nivel
+380|Open the locked door|Abre la puerta cerrada
+381|Knight's Armor|Armadura de Caballero
+382|Very fast attacks|Ataques muy rápidos
+383|Pierce +1 enemy|Atraviesan +1 enemigo
+384|Cluster Bomb|Bomba de Fragmentación
+385|Shines and attracts coins|Brilla y atrae monedas
+386|Buy for 800 coins|Compra por 800 monedas
+387|Two balls at once|Dos bolas a la vez
+388|Earns 25% more coins|Gana un 25% más de monedas
+389|Great Bronze Bell|Gran Campana de Bronce
+390|Invincible? We'll see|¿Invencible? Ya veremos
+391|Slow, heavy and wide|Lento, pesado y ancho
+392|The forest hunter|El cazador del bosque
+393|The strongest of all|El más fuerte de todos
+394|The old tea master|El viejo maestro del té
+395|For honor, and for the light|Por el honor, y por la luz
+396|Bolts leap from the strike|Saltan rayos del golpe
+397|Revives one more time|Revive una vez más
+398|Survive the ambush|Sobrevive a la emboscada
+399|Thunder on every hit|Trueno en cada golpe
+400|A herd of tanukis|Una manada de tanukis
+401|Beat Fire Mountain|Vence el Monte de Fuego
+402|Back to camp|Volver al campamento
+403|unlocked in this mission|desbloqueada en esta misión
+404|% damage · coins +|% de daño · monedas +
+405|+1 fūma and +5 damage|+1 fūma y +5 de daño
+406|+1 bolt and +6 damage|+1 rayo y +6 de daño
+407|The explosive bomber|La bombista explosiva
+408|The guardian of the leaves|La guardiana de las hojas
+409|Weapons with bigger area|Armas con área mayor
+410|Shining like never before|Brillando como nunca
+411|Gold collector|Coleccionista de oro
+412|Lantern Crypt|Cripta de las Linternas
+413|Choose an upgrade|Elige una mejora
+414|Endless Mode over|Fin del Modo Infinito
+415|Gama, the Giant Toad|Gama, el Sapo Gigante
+416|Colossal Green Goo|Baba Verde Colosal
+417|Adventure Graphics|Gráficos de la Aventura
+418|Grave lantern|Linterna de las tumbas
+419|Not enough coins|Monedas insuficientes
+420|This can't be undone|No se puede deshacer
+421|Tap to continue|Toca para continuar
+422|Vibrate when hit|Vibrar al recibir daño
+423|health per kill|de vida por cada baja
+424|The fox mask|La máscara de zorro
+425|Light the braziers|Enciende los braseros
+426|Not explored yet|Aún sin explorar
+427|Stuns enemies|Aturde a los enemigos
+428|Until next night|Hasta la próxima noche
+429|Choose your treasure|Elige tu tesoro
+430|Red banner|Estandarte rojo
+431|Guardian statue|Estatua del guardián
+432|Son of the storm|Hijo de la tormenta
+433|Lantern restored|Linterna restaurada
+434|Longer slow|Lentitud más larga
+435|Slow and very strong|Lento y muy fuerte
+436|Giant slayer|Matagigantes
+437|New mission on the map|Nueva misión en el mapa
+438|New world unlocked|Nuevo mundo desbloqueado
+439|The stubborn skeleton|El esqueleto testarudo
+440|Preparing the world…|Preparando el mundo…
+441|Endless record|Récord en el infinito
+442|Lord of Dawn|Señor del Amanecer
+443|Reroll stock · 25|Cambiar inventario · 25
+444|A path has opened|Se abrió un camino
+445|Beat the Snowy Village|Vence la Aldea Nevada
+446|enemies defeated|enemigos derrotados
+447|goes to the adventure|va a la aventura
+448|−1 damage taken|−1 de daño recibido
+449|% of damage taken|% del daño recibido
+450|+20 max health|+20 de vida máxima
+451|Abandon mission|Abandonar la misión
+452|Pierces enemies|Atraviesa enemigos
+453|Freezes what it touches|Congela lo que toca
+454|Defeat 100 bosses|Derrota 100 jefes
+455|Defeat the guardian|Derrota al guardián
+456|Normal difficulty|Dificultad normal
+457|Yellow banner|Estandarte amarillo
+458|Explodes on hit|Explota al acertar
+459|Longer row|Hilera más larga
+460|Free the villagers|Libera a los aldeanos
+461|Objective complete|Objetivo completado
+462|First expedition|Primera expedición
+463|First dawn|Primer amanecer
+464|Wind Sandals|Sandalias del Viento
+465|Ricochet Shuriken|Shuriken Rebotador
+466|Your weapon has awakened|Tu arma despertó
+467|Spirit Talisman|Talismán Espiritual
+468|See in equipment|Ver en el equipo
+469|then open a chest|luego abre un cofre
+470|best in endless|mejor en el infinito
+471|residents with a home|habitantes con casa
+472|+8% speed|+8% de velocidad
+473|The arena has closed|La arena se cerró
+474|The golden statue|La estatua dorada
+475|The ninja of the tides|La ninja de las mareas
+476|Golden Knight|Caballero Dorado
+477|Floating skull|Calavera flotante
+478|Yokai Hunter|Cazador de Yokais
+479|Boss hunter|Cazador de jefes
+480|Freezes and resists|Congela y resiste
+481|Blizzard owl|Búho de la ventisca
+482|Defeat 25 bosses|Derrota 25 jefes
+483|Stubborn Skeleton|Esqueleto Testarudo
+484|Bookshelf|Estantería de libros
+485|Evolves: level 5 +|Evoluciona: nivel 5 +
+486|Baby spider|Cría de araña
+487|Precise arrows|Flechas certeras
+488|Spirit Hook|Gancho Espiritual
+489|Earns more coins|Gana más monedas
+490|Items found|Objetos encontrados
+491|Play 25 runs|Juega 25 partidas
+492|Play a run|Juega una partida
+493|Volcano lizard|Lagarto del volcán
+494|Stone lantern|Linterna de piedra
+495|Raijin's Hammer|Martillo de Raijin
+496|Mission abandoned|Misión abandonada
+497|Fox Mask|Máscara de Zorro
+498|Shadow Ninja|Ninja de las Sombras
+499|Max level! With|¡Nivel máximo! Con
+500|The wandering samurai|El samurái errante
+501|Recommended power|Poder recomendado
+502|Door unlocked|Puerta abierta
+503|Steel Storm|Tormenta de Acero
+504|Temple of Leaves|Templo de las Hojas
+505|Bane of bosses|Terror de los jefes
+506|Every path|Todos los caminos
+507|Tap to close|Toca para cerrar
+508|Win 12 runs|Gana 12 partidas
+509|Beat all 8 worlds|Vence los 8 mundos
+510|Shadow Vest|Chaleco de las Sombras
+511|You fell! Remaining|¡Caíste! Quedan
+512|not beaten yet|aún sin vencer
+513|The moon onmyōji|La onmyōji de la luna
+514|Iron Amulet|Amuleto de Hierro
+515|Golden Armor|Armadura Dorada
+516|Samurai Armor|Armadura Samurái
+517|Quick throw|Lanzamiento rápido
+518|Legendary arsenal|Arsenal legendario
+519|Tea Ceremony|Ceremonia del Té
+520|Spirit Scepter|Cetro Espiritual
+521|Victory croak|Croac de victoria
+522|Defeat 5 bosses|Derrota 5 jefes
+523|Ten thousand demons|Diez mil demonios
+524|Green banner|Estandarte verde
+525|Red flowers|Flores rojas
+526|Bouncing goo|Baba saltarina
+527|Umibōzu's Cave|Gruta del Umibōzu
+528|Healing Lantern|Linterna de Curación
+529|Legend of the Parade|Leyenda del Desfile
+530|Merchant's shop|Tienda del mercader
+531|Leaf Blades|Hojas Cortantes
+532|Iron Meteor|Meteoro de Hierro
+533|Mission complete|Misión completada
+534|The masked frog|La rana enmascarada
+535|Secret passage|Pasaje secreto
+536|Ghost Fish|Peces Fantasma
+537|Puddles last longer|Los charcos duran más
+538|Umibōzu Beach|Playa del Umibōzu
+539|Raijin's Drum|Tambor de Raijin
+540|Thunder Drum|Tambor del Trueno
+541|Plays faster|Toca más rápido
+542|Average speed|Velocidad media
+543|Fast and electric|Veloz y eléctrico
+544|Back to start|Volver al inicio
+545|total health|de vida en total
+546|golden tanukis|tanukis dorados
+547|% speed|% de velocidad
+548|Helps evolve|Ayuda a evolucionar
+549|Moonlit Rice Field|Arrozal Lunar
+550|Bamboo Grove|Bosque de Bambú
+551|Glass Cannon|Cañón de Cristal
+552|Kunai Rain|Lluvia de Kunais
+553|Coin Rain|Lluvia de Monedas
+554|Shadow Clan|Clan de las Sombras
+555|Create your profile|Crea tu perfil
+556|Ice Crystal|Cristal de Hielo
+557|Heals 50 health|Cura 50 de vida
+558|Slows for|Ralentiza durante
+559|Sound effects|Efectos de sonido
+560|Choose a name|Elige un nombre
+561|Fox Spirit|Espíritu Zorro
+562|Purple banner|Estandarte morado
+563|Golden Statue|Estatua Dorada
+564|Frog statue|Estatua de rana
+565|Evolve a weapon|Evoluciona un arma
+566|Yellow flowers|Flores amarillas
+567|Volcano Forge|Forja del Volcán
+568|Raijin's Fury|Furia de Raijin
+569|Unlock 8 heroes|Desbloquea 8 héroes
+570|Journey Map|Mapa del Viaje
+571|Master of the Night|Maestro de la Noche
+572|Thunder Ninja|Ninja del Trueno
+573|Damage numbers|Números de daño
+574|Growing power|Poder creciente
+575|Gates of Yomi|Puertas de Yomi
+576|Moon Rapier|Estoque Lunar
+577|Wandering Samurai|Samurái Errante
+578|Your best today|Tu mejor hoy
+579|Golden Takeoni|Takeoni Dorado
+580|Straw mat|Tapete de paja
+581|Travel Clothes|Ropa de Viaje
+582|Kappa Village|Aldea de los Kappas
+583|of enchantment|de encantamiento
+584|no post-effects|sin posefectos
+585|% faster|% más rápidos
+586|Pierces everything|Lo atraviesa todo
+587|Long bench|Banco largo
+588|Tea stall|Puesto de té
+589|Mystery chest|Cofre misterioso
+590|Drops more often|Cae más veces
+591|Hillside house|Casa de la colina
+592|Lucky Dice|Dados de la Suerte
+593|Daily challenge|Desafío del día
+594|Triple Shot|Disparo Triple
+595|Tough and stubborn|Duro y testarudo
+596|Choose the mode|Elige el modo
+597|Bigger explosion|Explosión mayor
+598|Fox Fire|Fuego de Zorro
+599|Big family|Gran familia
+600|Eternal Winter|Invierno Eterno
+601|Red Kappa|Kappa Rojo
+602|Phantom Kunai|Kunai Fantasma
+603|Green Lantern|Linterna Verde
+604|Slow and heavy|Lenta y pesada
+605|Monk's Cloak|Manto del Monje
+606|Lucky Coin|Moneda de la Suerte
+607|Multiplicity|Multiplicidad
+608|World locked|Mundo bloqueado
+609|-
+610|Bomber Ninja|Ninja Bombista
+611|Crimson Ninja|Ninja Carmesí
+612|Leaf Ninja|Ninja de la Hoja
+613|First night|Primera noche
+614|Quick Reload|Recarga Rápida
+615|Bag of coins|Bolsa de monedas
+616|Masked Frog|Rana Enmascarada
+617|Temple Bell|Campana del Templo
+618|Golden Tanuki|Tanuki Dorado
+619|Striped tent|Tienda a rayas
+620|All together|Todos reunidos
+621|Screen shake|Temblor de pantalla
+622|Shaman's Tunic|Túnica del Chamán
+623|Goes further|Llega más lejos
+624|Old Fisherman|Viejo Pescador
+625|Back to the game|Volver al juego
+626|Adventure XP|XP de aventura
+627|evolves in a chest|evoluciona en un cofre
+628|on this device|en este dispositivo
+629|% health and +|% de vida y +
+630|% faster|% más rápida
+631|% faster|% más rápido
+632|+ New profile|+ Nuevo perfil
+633|/8 fragments|/8 fragmentos
+634|Delete forever|Borrar para siempre
+635|Stone arch|Arco de piedra
+636|Crow Bow|Arco del Cuervo
+637|Double Arsenal|Arsenal Doble
+638|Final arsenal|Arsenal final
+639|Iron Ball|Bola de Hierro
+640|Fire Bomb|Bomba de Fuego
+641|Red bed|Cama roja
+642|Clay house|Casa de barro
+643|Stone house|Casa de piedra
+644|Gold Rain|Lluvia de Oro
+645|Melee|Cuerpo a cuerpo
+646|Two rows|Dos hileras
+647|Enchantments|Encantamientos
+648|Greatsword|Espada Grande
+649|Living Forest|Bosque Vivo
+650|Fūma Shuriken|Fūma Shuriken
+651|Hungry Horde|Horda Hambrienta
+652|Play again|Jugar otra vez
+653|Celestial Spear|Lanza Celestial
+654|Long range|Largo alcance
+655|Crescent Moon|Luna Creciente
+656|Blood Moon|Luna de Sangre
+657|Fire Cloak|Manto de Fuego
+658|Master Ichirō|Maestro Ichirō
+659|Tea Master|Maestro del Té
+660|Endless Mode|Modo Infinito
+661|Fire Mountain|Monte de Fuego
+662|Snow Ninja|Ninja de la Nieve
+663|Water Ninja|Ninja del Agua
+664|Twin Ninjatō|Ninjatō Doble
+665|Watchful eyes|Ojos atentos
+666|Catch the tanuki|Atrapa al tanuki
+667|Snowy Peaks|Picos Nevados
+668|Bigger puddles|Charcos mayores
+669|Health potion|Poción de vida
+670|Night Fang|Colmillo Nocturno
+671|Burns the target|Quema al objetivo
+672|Celestial River|Río Celestial
+673|Unique treasure|Tesoro único
+674|Reroll|Cambiar opciones
+675|Switch profile|Cambiar perfil
+676|See? Didn't even sweat|¿Ves? Ni sudé
+677|coins (total|monedas (total
+678|+1 bounce|+1 rebote
+679|+10% damage|+10% de daño
+680|+10% health|+10% de vida
+681|Boiling Tea|Té Hirviente
+682|How to unlock|Cómo desbloquear
+683|Focus|Concentración
+684|Create profile|Crear perfil
+685|Salvaging gives|Desmontar da
+686|Stats|Estadísticas
+687|End of the night|Fin de la noche
+688|Giant Fūma|Fūma Gigante
+689|Fire Mage|Maga del Fuego
+690|Ruby Medama|Medama Rubí
+691|A thousand demons|Mil demonios
+692|Very fast|Muy rápida
+693|Ancient mural|Mural antiguo
+694|-
+695|Moon Ninja|Ninja de la Luna
+696|Eternal night|Noche eterna
+697|New run|Nueva partida
+698|To unlock|Para desbloquear
+699|Ice Peak|Pico de Hielo

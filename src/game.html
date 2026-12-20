@@ -126,6 +126,7 @@ const ASSETS=/*ASSETS*/;
 const SFXD=/*SFX*/;
 </script>
 <script>
+/*I18N*/
 "use strict";
 {
 const $=id=>document.getElementById(id);
@@ -1088,10 +1089,12 @@ H.options=back=>{if(back)optBack=back;sfx('click');bg(0);screen='options';const 
  ovl.innerHTML=`<h2>Opções</h2>
  <div class="shop"><div><b>Música</b><input type="range" min="0" max="100" value="${Math.round(o.mus*100)}" oninput="H.vol('mus',this.value)"></div><button class="${SAVE.music?'pri':''}" onclick="H.togMus()">${SAVE.music?'Ligada':'Desligada'}</button></div>
  <div class="shop"><div><b>Efeitos sonoros</b><input type="range" min="0" max="100" value="${Math.round(o.sfx*100)}" oninput="H.vol('sfx',this.value)" onchange="sfx('coin')"></div><button class="${SAVE.mute?'':'pri'}" onclick="H.togSfx()">${SAVE.mute?'Desligados':'Ligados'}</button></div>
+ <div class="shop"><div><b>Idioma</b></div><button class="notr" onclick="H.lang()">${LANGS.find(l=>l[0]===LANG)[1]}</button></div>
  ${tg('vib','Vibrar ao levar dano')}${tg('nums','Números de dano')}${tg('shake','Tremor de tela')}
  <div class="shop"><div><b>Gráficos da Aventura</b><span>${['Leve: sem sombras, para celulares simples','Médio: sombras e luzes','Alto: sombras nítidas e mais resolução'][o.gfx==null?1:o.gfx]}${o.gfx==null?' (automático)':''}</span></div><button onclick="H.gfx()">${o.gfx==null?'Auto':['Leve','Médio','Alto'][o.gfx]}</button></div>
  <div class="row"><button class="pri" onclick="${optBack==='pause'?'H.backPause()':optBack==='advpause'?'H.advPause2()':'H.menu()'}">Voltar</button></div>`};
 H.gfx=()=>{const o=SAVE.opt;o.gfx=o.gfx==null?0:o.gfx>=2?null:o.gfx+1;Q3.q=o.gfx==null?1:o.gfx;if(R3)R3.qAuto=0;r3Quality();save();H.options()};
+H.lang=()=>{const i=LANGS.findIndex(l=>l[0]===LANG);setLang(LANGS[(i+1)%LANGS.length][0]);sfx('click');H.options()};
 H.vol=(k,v)=>{SAVE.opt[k]=v/100;applyOpts();save()};
 H.opt=k=>{SAVE.opt[k]=!SAVE.opt[k];save();if(k==='vib')vib(40);H.options()};
 H.togMus=()=>{SAVE.music=!SAVE.music;save();if(SAVE.music)music(optBack==='pause'?STAGES[stage].mus:optBack==='advpause'&&A?MISSIONS[A.mi].mus:'menu');else{music(null);stopAmb()}if(SAVE.music&&A)playAmb(MISSIONS[A.mi].amb);H.options()};

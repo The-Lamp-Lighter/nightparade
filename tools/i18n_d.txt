@@ -1,0 +1,46 @@
+n0|The Parade of a Hundred Demons awoke and shattered the Eternal Lantern into eight pieces. The first fragment fell in the Bamboo Grove. Light the ancient braziers to open the way to the shrine|El Desfile de los Cien Demonios despertó y rompió la Linterna Eterna en ocho pedazos. El primer fragmento cayó en el Bosque de Bambú. Enciende los braseros antiguos para abrir el camino al santuario
+n1|Akane grew up in the temple where the Eternal Lantern was kept lit. The night it shattered, she was the only one who didn't run. She carries the guilt of dozing off on her watch|Akane creció en el templo donde la Linterna Eterna permanecía encendida. La noche en que se rompió, fue la única que no huyó. Carga con la culpa de haberse dormido en su turno de guardia
+n2|The kappas surrounded the rice-field village and locked the villagers in cages. Free the villagers and destroy the cursed lanterns that call more monsters|Los kappas rodearon la aldea del arrozal y encerraron a los aldeanos en jaulas. Libera a los aldeanos y destruye las linternas malditas que atraen más monstruos
+n3|Daigo spent twenty years in silence at a mountain monastery. He broke his vow only once: to warn the village that the demons were coming down|Daigo pasó veinte años en silencio en un monasterio de la montaña. Rompió su voto una sola vez: para avisar a la aldea de que los demonios estaban bajando
+n4|In the blizzard, the tengus guard a passage sealed by pressure plates. Step on all of them to open the way to the Great Tengu's nest|En la ventisca, los tengus custodian un pasaje sellado por placas de presión. Písalas todas para abrir el camino al nido del Gran Tengu
+n5|Hayate lived alone in the woods and never missed an arrow. He only leaves the forest when it's in danger. This time, he came out running|Hayate vivía solo en los bosques y nunca fallaba una flecha. Solo sale del bosque cuando está en peligro. Esta vez, salió corriendo
+n6|Genta used to carry rice sacks three at a time. When the kappas invaded, he carried his neighbors. He talks little and eats a lot|Genta cargaba sacos de arroz de tres en tres. Cuando los kappas invadieron, cargó a sus vecinos. Habla poco y come mucho
+n7|Tap your cabin to go inside. Tap a building to move or store it. Drag to look around|Toca tu cabaña para entrar. Toca una construcción para moverla o guardarla. Arrastra para mirar alrededor
+n8|Scroll: "When the lantern went out, a hundred demons marched in silence."|Pergamino: "Cuando la linterna se apagó, cien demonios marcharon en silencio."
+n9|Adventure: Unique items glow gold and come with special powers|Aventura: los objetos Únicos brillan dorados y vienen con poderes especiales
+n10|Swarm: attacks aim on their own. Focus on moving and grabbing souls|Enjambre: los ataques apuntan solos. Concéntrate en moverte y recoger almas
+n11|Spirit fish swim through the air in waves and pass through everything|Peces espirituales nadan en oleadas por el aire y lo atraviesan todo
+n12|An arcing slash toward the nearest enemy|Un corte en arco hacia el enemigo más cercano
+n13|A sound wave pushes and hurts everything around|Una onda de sonido empuja y hiere todo alrededor
+n14|Drag your finger anywhere to move|Arrastra el dedo por cualquier parte para moverte
+n15|Rows in every direction, and they heal you|Hileras en todas las direcciones, y te curan
+n16|Bolts strike random enemies on screen|Caen rayos sobre enemigos aleatorios en la pantalla
+n17|A flame that explodes when it touches you|Llama que explota cuando te toca
+n18|Every now and then it makes a short dash|De vez en cuando hace una embestida corta
+n19|Fireballs spin around you|Bolas de fuego giran a tu alrededor
+n20|Will-o'-wisp. Weak, but comes in packs|Fuego fatuo. Débil, pero viene en grupo
+n21|Three flames spin around you|Tres llamas giran a tu alrededor
+n22|A fire blast all around you|Explosión de fuego a tu alrededor
+n23|Press back again to exit|Pulsa volver otra vez para salir
+n24|A stunning strike all around|Golpe a su alrededor que aturde
+n25|Zigzags around with sickles|Corre en zigzag con hoces
+n26|Pushes and stuns everything around|Empuja y aturde todo alrededor
+n27|% chance of chain lightning|% de probabilidad de rayo en cadena
+n28|Solid strikes in a wide arc|Golpes firmes en arco amplio
+n29|Long range in a straight line|Largo alcance en línea recta
+n30|Leaps out of the water to lunge|Salta del agua para embestir
+n31|Jumps from enemy to enemy|Salta de enemigo en enemigo
+n32|Comes out of the rice fields in packs|Sale de los arrozales en grupo
+n33|Step on every plate|Pisa todas las placas
+n34|-
+n35|Attacks all around itself|Ataca a su alrededor
+n36|+1 projectile on everything|+1 proyectil en todo
+n37|Balanced in everything|Equilibrada en todo
+n38|-
+n39|Orbiting Flames|Llamas en Órbita
+n40|Orbiting Sun|Sol en Órbita
+n41|-
+n42|dawn in|amanece en
+n43|-
+n44|in use|en uso
+n45|-

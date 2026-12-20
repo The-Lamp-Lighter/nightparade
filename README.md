@@ -3,10 +3,13 @@
 Jogo de sobrevivência contra hordas para celular, offline, em pixel art.
 Ninjas, monges e magos enfrentam o desfile dos cem demônios do folclore japonês.
 
+- partidas de 10 minutos: chefes aos 4 e aos 8 minutos, e a noite acaba no amanhecer
+- Modo Infinito separado, com escolha de mundo, dificuldade e herói
 - 22 heróis (4 iniciais, 18 para liberar por progresso, conquistas ou moedas)
 - 16 armas, cada uma com 5 níveis e uma evolução
-- 8 mundos, 18 chefes, 35 tipos de inimigos
-- dificuldades por fases da lua sem limite, Noite sem Fim e desafio do dia
+- 8 mundos, 18 chefes, 35 tipos de inimigos, com colisão nos objetos do mapa
+- perfis (até 3 no aparelho) com nível de conta, títulos, molduras e 27 conquistas
+- dificuldades por fases da lua sem limite e desafio do dia
 
 Arte, música e efeitos sonoros: **Ninja Adventure**, de Pixel-boy e AAA, licença CC0
 (https://pixel-boy.itch.io/ninja-adventure-asset-pack).

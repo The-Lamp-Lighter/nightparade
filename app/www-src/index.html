@@ -102,6 +102,15 @@ async function check() {
   } catch (e) { console.warn("atualização interrompida, tento de novo na próxima vez", e); }
 }
 addEventListener("online", () => setTimeout(check, 2000));
+// botão voltar do Android: o jogo decide (pausar, fechar tela); se ele não usar, o app fecha
+try {
+  const CapApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+  if (CapApp) CapApp.addListener("backButton", () => {
+    let used = false;
+    try { const G = frame.contentWindow.H; used = !!(G && G.back && G.back()); } catch (e) {}
+    if (!used) CapApp.exitApp();
+  });
+} catch (e) {}
 boot().catch(e => { document.getElementById("boot").textContent = "Erro ao abrir o jogo: " + e.message; });
 </script>
 </body>

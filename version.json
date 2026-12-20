@@ -1,6 +1,6 @@
 {
- "version": "1.0.0",
+ "version": "1.1.0",
  "apk": 1,
- "notes": "Primeira versão do Night Parade.",
+ "notes": "Partidas de 10 minutos com amanhecer, Modo Infinito separado, perfis com nível de conta, conquistas, opções e colisões no mapa.",
  "apkUrl": "https://github.com/The-Lamp-Lighter/night-parade/releases/latest"
 }

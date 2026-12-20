@@ -204,6 +204,22 @@ put('ui_dialog', img('Ui/Dialog/DialogueBoxSimple.png'))
 put('ui_choice', img('Ui/Dialog/ChoiceBox.png'))
 put('ui_face', img('Ui/Dialog/FacesetBox.png'))
 
+
+# ---------- vila e cabana: construções e móveis ----------
+T='Backgrounds/Tilesets/'
+H=T+'TilesetHouse.png';E=T+'TilesetElement.png';B=T+'tileset_bed.png'
+VILA={'casa1':(H,0,0,48,48),'casa2':(H,64,0,112,48),'casa3':(H,128,0,176,48),'casa4':(H,192,0,240,48),'loja':(H,256,0,304,48),'casa5':(H,304,0,352,48),
+ 'oficina':(H,368,0,416,48),'templo':(H,416,0,464,48),'torii':(H,0,80,48,112),'cabana':(H,0,128,48,160),'palhoca':(H,48,128,96,160),
+ 'iglu':(H,0,176,48,224),'estatua':(H,16,240,48,288),'sapo':(H,48,272,80,304),'pagode':(H,400,128,464,224),'arco':(H,464,320,512,368),
+ 'barraca':(H,256,256,336,288),'jizo':(H,48,240,80,272),'band1':(H,352,320,368,352),'band2':(H,368,320,384,352),'band3':(H,400,320,416,352),'band4':(H,432,320,448,352)}
+for k,(f,x0,y0,x1,y1) in VILA.items():put('vb_'+k,trim(img(f).crop((x0,y0,x1,y1))))
+MOV={'cama_v':(B,32,48,80,84),'cama_a':(B,144,48,192,84),'cama_g':(B,112,0,144,48),'futon':(B,0,96,32,144),
+ 'planta':(E,0,112,16,144),'gaveta':(E,16,112,32,144),'armario':(E,32,112,48,144),'estante':(E,48,112,64,144),'banco':(E,80,112,96,128),
+ 'comoda':(E,96,112,128,144),'livros':(E,128,112,160,144),'mesa':(E,32,160,80,176),'cadeira':(E,0,144,16,160),'jarro':(E,32,144,48,160),
+ 'tapete':(E,208,64,256,112),'esteira':(E,192,64,208,96),'poltrona':(E,64,64,96,80),'abajur':(E,96,64,112,80),'banco2':(E,208,16,256,32),
+ 'vaso':(E,0,80,16,112),'relogio':(E,16,80,32,112),'bau':(E,64,16,80,32),'lareira':(E,96,48,112,64),'globo':(E,0,160,16,176),'bandeira':(E,112,144,128,160)}
+for k,(f,x0,y0,x1,y1) in MOV.items():put('hf_'+k,trim(img(f).crop((x0,y0,x1,y1))))
+
 json.dump(A, open(os.path.join(OUT, 'assets.json'), 'w'), separators=(',', ':'))
 print(len(A), 'assets', sum(len(v['u']) for v in A.values()) // 1024, 'KB')
 

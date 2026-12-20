@@ -119,6 +119,7 @@ input[type=range]{padding:0;height:26px;accent-color:#ffcf4a;box-shadow:none;bor
 <div id="ovl"></div>
 <div id="load"><img id="ldimg" alt=""><div class="lg">NIGHT<br>PARADE</div><div class="lb"><i id="ldbar"></i></div><span id="ldtxt">Despertando os yokais…</span><small id="ldtip"></small></div>
 </div>
+<script>/*THREE*/</script>
 <script>
 const GAME_VERSION="/*VERSION*/";
 const ASSETS=/*ASSETS*/;
@@ -417,7 +418,7 @@ function recompute(){
  updWrow();
 }
 function newRun(cfg){
- GK='horde';A=null;if(typeof hideAdvHud==='function')hideAdvHud();
+ GK='horde';A=null;if(typeof hideAdvHud==='function')hideAdvHud();if(typeof r3Leave==='function'){r3Leave();stopAmb()}
  runId++;RUN=cfg||{stage:SAVE.stage,char:SAVE.char,moon:SAVE.selMoon[SAVE.stage]||0,mod:null,daily:false};
  stage=RUN.stage;const c=CH[RUN.char];buildStageArt(stage);const mn=RUN.moon||0;
  DIF={hp:1+.3*mn,dmg:1+.15*mn,spawn:1+.08*mn,spd:1+.03*mn,coin:(1+.25*mn)*(RUN.daily?1.5:1)*((c.perk&&c.perk.coin)||1)};
@@ -726,7 +727,7 @@ function loop(ts){requestAnimationFrame(loop);let dt=Math.min(.05,(ts-last)/1000
  if(GK==='adv'&&A&&mode!=='menu'){advLoop(dt,ts/1000);return}
  if(mode==='play'){acc+=dt;const step=1/60;let n=0;while(acc>=step&&n<4&&mode==='play'){update(step);acc-=step;n++}if(n>=4)acc=0}
  if(mode==='play'||mode==='level'||mode==='pause'||mode==='over')draw(ts/1000);
- else if(mode==='menu'){if(GK==='advmenu')drawCampBg(ts/1000);else drawMenuBg(ts/1000)}
+ else if(mode==='menu'){if(GK==='advmenu'){if(typeof R3!=='undefined'&&R3&&R3.camp)r3CampDraw(ts/1000,dt);else drawCampBg(ts/1000)}else drawMenuBg(ts/1000)}
  if(mode==='play')updHud();
 }
 
@@ -1081,17 +1082,19 @@ H.achievements=()=>{sfx('click');bg(0);screen='ach';
  <div class="row"><button class="pri" onclick="H.menu()">Voltar</button></div>`;ovl.scrollTop=0};
 
 /* ---------- opções ---------- */
-function applyOpts(){MUS.volume=clamp(SAVE.opt.mus,0,1)*.6;if(!SAVE.music)music(null)}
+function applyOpts(){MUS.volume=clamp(SAVE.opt.mus,0,1)*.6;if(typeof AMB!=='undefined')AMB.volume=clamp(SAVE.opt.mus,0,1)*.45;if(!SAVE.music)music(null)}
 let optBack='menu';
 H.options=back=>{if(back)optBack=back;sfx('click');bg(0);screen='options';const o=SAVE.opt;const tg=(k,l)=>`<div class="shop"><div><b>${l}</b></div><button class="${o[k]?'pri':''}" onclick="H.opt('${k}')">${o[k]?'Sim':'Não'}</button></div>`;
  ovl.innerHTML=`<h2>Opções</h2>
  <div class="shop"><div><b>Música</b><input type="range" min="0" max="100" value="${Math.round(o.mus*100)}" oninput="H.vol('mus',this.value)"></div><button class="${SAVE.music?'pri':''}" onclick="H.togMus()">${SAVE.music?'Ligada':'Desligada'}</button></div>
  <div class="shop"><div><b>Efeitos sonoros</b><input type="range" min="0" max="100" value="${Math.round(o.sfx*100)}" oninput="H.vol('sfx',this.value)" onchange="sfx('coin')"></div><button class="${SAVE.mute?'':'pri'}" onclick="H.togSfx()">${SAVE.mute?'Desligados':'Ligados'}</button></div>
  ${tg('vib','Vibrar ao levar dano')}${tg('nums','Números de dano')}${tg('shake','Tremor de tela')}
+ <div class="shop"><div><b>Gráficos da Aventura</b><span>${['Leve: sem sombras, para celulares simples','Médio: sombras e luzes','Alto: sombras nítidas e mais resolução'][o.gfx==null?1:o.gfx]}${o.gfx==null?' (automático)':''}</span></div><button onclick="H.gfx()">${o.gfx==null?'Auto':['Leve','Médio','Alto'][o.gfx]}</button></div>
  <div class="row"><button class="pri" onclick="${optBack==='pause'?'H.backPause()':optBack==='advpause'?'H.advPause2()':'H.menu()'}">Voltar</button></div>`};
+H.gfx=()=>{const o=SAVE.opt;o.gfx=o.gfx==null?0:o.gfx>=2?null:o.gfx+1;Q3.q=o.gfx==null?1:o.gfx;if(R3)R3.qAuto=0;r3Quality();save();H.options()};
 H.vol=(k,v)=>{SAVE.opt[k]=v/100;applyOpts();save()};
 H.opt=k=>{SAVE.opt[k]=!SAVE.opt[k];save();if(k==='vib')vib(40);H.options()};
-H.togMus=()=>{SAVE.music=!SAVE.music;save();if(SAVE.music)music(optBack==='pause'?STAGES[stage].mus:optBack==='advpause'&&A?MISSIONS[A.mi].mus:'menu');else music(null);H.options()};
+H.togMus=()=>{SAVE.music=!SAVE.music;save();if(SAVE.music)music(optBack==='pause'?STAGES[stage].mus:optBack==='advpause'&&A?MISSIONS[A.mi].mus:'menu');else{music(null);stopAmb()}if(SAVE.music&&A)playAmb(MISSIONS[A.mi].amb);H.options()};
 H.togSfx=()=>{SAVE.mute=!SAVE.mute;save();H.options()};
 H.backPause=()=>{mode='play';togglePause()};
 
@@ -1112,13 +1115,13 @@ H.back=()=>{
  if(mode==='level'||mode==='load')return true;
  if(mode==='over'){H.horde();return true}
  if(mode==='menu'){if(screen==='newprof'&&!SAVE.profile.name)return false;if(screen==='heroes'){H.heroDone();return true}if(screen==='options'&&optBack==='pause'){H.backPause();return true}if(screen==='rename'||screen==='profiles'){H.profile();return true}
-  if(['advworld','advinv','advshop'].includes(screen)){H.adv();return true}if(screen==='setup'||screen==='shop'||screen==='best'){H.horde();return true}if(screen!=='home'){H.menu();return true}
+  if(screen==='vila'||screen==='casa'){if(VED&&(VED.sel||VED.picked))H.vedCancel();else H.vedDone();return true}if(['advworld','advinv','advshop','advhero'].includes(screen)){H.adv();return true}if(screen==='setup'||screen==='shop'||screen==='best'){H.horde();return true}if(screen!=='home'){H.menu();return true}
   const now=Date.now();if(now-backT<2000)return false;backT=now;toast('Toque em voltar de novo para sair',1800);return true}
  return true};
 /*ADV*/
 function resize(){const w=Math.min(innerWidth,innerHeight*.62);VH=clamp(Math.round(VW*innerHeight/w),300,520);cv.width=VW;cv.height=VH;$('stage').style.width=w+'px';ctx.imageSmoothingEnabled=false;makeNight();if(SPT.length)for(const p of SPT){p.x=rnd(0,VW);p.y=rnd(0,VH)}}
 addEventListener('resize',resize);
-H._dbg=()=>({get P(){return P},get E(){return E},get O(){return O},get T(){return T},set T(v){T=v},get lvl(){return lvl},get mode(){return mode},get weapons(){return weapons},get passives(){return passives},get kills(){return kills},get arena(){return arena},get PK(){return PK},spawnE,fire,recompute,update,openChoices,genChoices,endRun,drop:(k)=>drop(k,P.x+20,P.y),set freeze(v){freezeT=v},get endless(){return endless},newRun,STAGES,dailyCfg,SAVE,CH,BOSS,EN,WD,startArena,heroOpen,set bot(f){BOT=f},get PROFS(){return PROFS},get stage(){return stage},collideDecor,cellDecor,needFor,get won(){return won},get pendLv(){return pendLv},draw,get A(){return A},AIN,advUse,advPotion,advArt,interactables,objTarget,advStartMission,genLevel,advSave,advStats,rollItem,MISSIONS,advFinish,advUpdate,advDraw,get GK(){return GK},get screen(){return screen},advHurt:(...a)=>advHurt(...a)});
+H._dbg=()=>({get P(){return P},get E(){return E},get O(){return O},get T(){return T},set T(v){T=v},get lvl(){return lvl},get mode(){return mode},get weapons(){return weapons},get passives(){return passives},get kills(){return kills},get arena(){return arena},get PK(){return PK},spawnE,fire,recompute,update,openChoices,genChoices,endRun,drop:(k)=>drop(k,P.x+20,P.y),set freeze(v){freezeT=v},get endless(){return endless},newRun,STAGES,dailyCfg,SAVE,CH,BOSS,EN,WD,startArena,heroOpen,set bot(f){BOT=f},get PROFS(){return PROFS},get stage(){return stage},collideDecor,cellDecor,needFor,get won(){return won},get pendLv(){return pendLv},draw,get A(){return A},AIN,advUse,advPotion,advArt,interactables,objTarget,advStartMission,genLevel,advSave,advStats,rollItem,MISSIONS,advFinish,advUpdate,advDraw,get GK(){return GK},get screen(){return screen},r3Draw:(a,b)=>r3Draw(a,b),get R3(){return R3},advHurt:(...a)=>advHurt(...a)});
 loadArt().then(()=>{$('ldtxt').textContent='Preparando o mundo…';setTimeout(()=>{buildArt();buildHud();applyOpts();resize();H.menu();requestAnimationFrame(loop);const l=$('load');l.classList.add('out');setTimeout(()=>l.remove(),450)},30)});
 }
 </script>

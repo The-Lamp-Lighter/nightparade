@@ -34,15 +34,15 @@ function enchTotals(){const s=advSave(),E={};
   if(b&&b.uniq&&b.ench)for(const e of b.ench)E[e]=(E[e]||0)+ENCH[e].v[1];
   for(const en of it.en)if(en.k&&en.l>0)E[en.k]=(E[en.k]||0)+ENCH[en.k].v[en.l-1]}
  return E}
-function advStats(){const s=advSave(),E=enchTotals();
+function advStats(){const s=advSave(),E=enchTotals();const HC=CH[SAVE.char]||CH.akane,pk=HC.perk||{};const VBn=typeof vilaBonus==='function'?vilaBonus():{};
  const mi=itemById(s.eq.melee),ri_=itemById(s.eq.ranged),ar=itemById(s.eq.armor);
  const m=mi?baseOf(mi):MELEE.katana,r=ri_?baseOf(ri_):null,a=ar?baseOf(ar):ARMOR.traje;
  const arts=['a0','a1','a2'].map(k=>itemById(s.eq[k])).filter(Boolean);
  const pw=[mi,ri_,ar,...arts].filter(Boolean);const power=pw.length?Math.round(pw.reduce((t,x)=>t+x.p,0)/pw.length):1;
- return{E,power,melee:{...m,dmg:m.dmg*pmul(mi?mi.p:1)*(1+(E.afiado||0))},ranged:r?{...r,dmg:r.dmg*pmul(ri_.p),cd:r.cd*(1-(E.rapido||0))}:null,
-  hp:Math.round(90+(ar?ar.p:1)*7+(a.hp||0)+(E.vida||0)),def:a.def||0,spd:54*(1+(a.spd||0)+(E.veloz||0)),potCd:24*(1-(a.pot||0))*(1-(E.pocao||0)),
-  artCd:(1-(a.art||0))*(1-(E.recarga||0)),rollCd:1.1*(1-(a.roll||0)),artP:arts.length?arts.reduce((t,x)=>t+x.p,0)/arts.length:1,look:a.spr||CH[SAVE.char].spr,
-  coin:1+(E.sorte||0)}}
+ return{E,power,pk,hero:HC,melee:{...m,rg:m.rg*(pk.area||1),dmg:m.dmg*pmul(mi?mi.p:1)*(1+(E.afiado||0))*HC.dmg*(1+(VBn.dmg||0))},ranged:r?{...r,dmg:r.dmg*pmul(ri_.p),cd:r.cd*(1-(E.rapido||0))}:null,
+  hp:Math.round((90+(ar?ar.p:1)*7+(a.hp||0)+(E.vida||0))*Math.sqrt(HC.hp/100)*(1+(VBn.hp||0))),def:Math.min(.6,(a.def||0)+(HC.armor||0)*.04),spd:54*(1+(a.spd||0)+(E.veloz||0))*Math.sqrt(HC.spd),potCd:24*(1-(a.pot||0))*(1-(E.pocao||0))*(1-(VBn.pot||0)),
+  artCd:(1-(a.art||0))*(1-(E.recarga||0))*(pk.cd||1),rollCd:1.1*(1-(a.roll||0)),artP:arts.length?arts.reduce((t,x)=>t+x.p,0)/arts.length:1,look:HC.spr,
+  coin:(1+(E.sorte||0))*(pk.coin||1)*(1+(VBn.coin||0)),mag:pk.magnet||1,xpm:(pk.xp||1)*(1+(VBn.xp||0)),regen:pk.regen||0,amt:pk.amt||0}}
 /* ---------- geração da masmorra ---------- */
 const SL=13,GWD=7;
 function genLevel(mi,threat){
@@ -79,7 +79,7 @@ function populate(L){
  const add=(k,tx,ty,o={})=>{const ob=Object.assign({k,x:tx*TS+8,y:ty*TS+12,tx,ty},o);O.push(ob);return ob};
  const free=(r,avoid=[])=>{for(let g=0;g<40;g++){const x=ri(r.x0+1,r.x1-1),y=ri(r.y0+1,r.y1-1);if(L.t[y*L.W+x]!==1)continue;if(Math.abs(x-r.cx)<=1||Math.abs(y-r.cy)<=1)continue;if(O.some(o=>Math.abs(o.tx-x)<2&&Math.abs(o.ty-y)<2))continue;return[x,y]}const ok=(x,y,d)=>L.t[y*L.W+x]===1&&!(Math.abs(x-r.cx)<=1&&Math.abs(y-r.cy)<=1)&&!O.some(o=>Math.abs(o.tx-x)<d&&Math.abs(o.ty-y)<d)&&L.t[(y-1)*L.W+x]!==0||false;for(const d of [2,1])for(let y=r.y0+1;y<r.y1;y++)for(let x=r.x0+1;x<r.x1;x++)if(ok(x,y,d)&&Math.random()<.5)return[x,y];for(let y=r.y0+1;y<r.y1;y++)for(let x=r.x0+1;x<r.x1;x++)if(ok(x,y,1))return[x,y];return[r.cx+ri(-2,2),r.cy+2]};
  const start=pr[0];L.spawn={x:start.cx*TS+8,y:(start.cy+1)*TS+8};add('camp',start.cx,start.cy-1,{solid:7});
- add('npc',start.cx+2,start.cy,{spr:M.ally||'Master',talk:M.intro,solid:5});
+ add('npc',start.cx+2,start.cy,{spr:guideOf(L.mi).spr,talk:M.intro,solid:5});
  // objetivos ao longo do caminho
  const steps=M.steps,ns=steps.length-1;const slots=[];for(let i=0;i<ns;i++)slots.push(Math.max(1,Math.round((i+1)*(pr.length-2)/(ns+.6))));
  L.steps=steps.map((k,i)=>({k,room:k==='boss'?pr.length-1:Math.min(pr.length-2,slots[i]),n:0,need:0,done:false}));
@@ -115,7 +115,7 @@ function populate(L){
  L.chestsTotal=O.filter(o=>o.k==='chest').length;
  // inimigos (dormindo até você chegar perto)
  const lv=M.lvl+L.threat*3;
- for(let i=1;i<pr.length;i++){const r=pr[i];if(r.bossRoom||r.ambush!=null)continue;const area=(r.x1-r.x0)*(r.y1-r.y0);const n=Math.round((3+area/22)*(1+L.threat*.08));
+ for(let i=1;i<pr.length;i++){const r=pr[i];if(r.bossRoom||r.ambush!=null)continue;const area=(r.x1-r.x0)*(r.y1-r.y0);const n=Math.round((5+area/12)*(1+L.threat*.08));
   r.pack=[];for(let j=0;j<n;j++)r.pack.push(pick(M.tab))}
  for(const r of sr){if(r.used==='secret'){r.pack=[pick(M.tab),pick(M.tab),pick(M.tab)];continue}r.pack=[];const n=ri(2,4);for(let j=0;j<n;j++)r.pack.push(pick(M.tab))}
  L.lv=lv}
@@ -154,14 +154,15 @@ function solidWallBase(L,x,y){const v=tAt(L,x,y);return v===0||v===5}
 function advStartMission(mi,threat){
  const s=advSave();GK='adv';L0=null;
  const L=genLevel(mi,threat);renderMap(L);const st=advStats();
- A={L,mi,threat,T:0,kills:0,coins:0,xp:0,found:[],lives:3,chests:0,secrets:0,
+ A={L,mi,threat,T:0,kills:0,coins:0,xp:0,found:[],lives:3+(st.pk.revive?1:0),chests:0,secrets:0,
   P:{x:L.spawn.x,y:L.spawn.y,r:5,hp:st.hp,max:st.hp,dir:0,ang:Math.PI/2,inv:0,walk:0,moving:false,atkT:0,cd:0,combo:0,comboT:0,rcd:0,roll:0,rollCd:0,rvx:0,rvy:0,pot:0,arts:[0,0,0],buff:{},keys:0,frag:0,slow:0},
   st,E:[],B:[],FX:[],PR:[],NUM:[],PRT:[],LOOT:[],ALLY:[],orbit:[],check:{x:L.spawn.x,y:L.spawn.y},boss:null,done:false,msg:'',dlg:null,mapOpen:false,lastRoom:-1,shake:0,flash:0,bossDead:false,spawnersLeft:0};
  A.ammo=s.ammo;stage=MISSIONS[mi].st;
  hud.classList.remove('on');ovl.className='';ovl.innerHTML='';ovl.style.background='';
- buildAdvHud();mode='play';playMus(MISSIONS[mi].mus);advRevealAround();updObjective();
- setTimeout(()=>{if(A&&A.T<2&&mode==='play')advDialog([{spr:MISSIONS[mi].ally||'Master',name:MISSIONS[mi].ally==='OldMan'?'Velho Pescador':'Mestre Ichirō',text:MISSIONS[mi].intro}])},300);
+ if(!r3Build(L))r3Leave();buildAdvHud();mode='play';playMus(MISSIONS[mi].mus);playAmb(MISSIONS[mi].amb);advRevealAround();updObjective();
+ A.intro=()=>{const g=guideOf(mi),hk=SAVE.char,HL=HERO_LORE[hk];const lines=[{spr:g.spr,name:g.name,text:MISSIONS[mi].intro}];if(HL)lines.push({spr:CH[hk].spr,name:CH[hk].n,text:HL.q});advDialog(lines)};
 }
+function guideOf(mi){const M=MISSIONS[mi];if(M.ally==='OldMan')return{spr:'OldMan',name:'Velho Pescador'};if(SAVE.char==='ichiro')return{spr:'OldWoman',name:'Obaba'};return{spr:'Master',name:'Mestre Ichirō'}}
 let L0=null;
 /* ---------- colisão com o mapa ---------- */
 function blockedAt(x,y,r){const L=A.L;const x0=Math.floor((x-r)/TS),x1=Math.floor((x+r)/TS),y0=Math.floor((y-r)/TS),y1=Math.floor((y+r)/TS);
@@ -177,8 +178,8 @@ function advRevealAround(){const L=A.L,P=A.P,cx=Math.floor(P.x/TS),cy=Math.floor
 /* ---------- inimigos ---------- */
 function advSpawn(type,x,y,o={}){const d=EN[type];if(!d)return null;if(A.E&&A.E.length>=140&&!o.force)return null;const L=A.L,lvm=1+(L.lv-1)*.17,dm=1+(L.lv-1)*.1;
  const elite=o.elite||(!d.boss&&Math.random()<.08+L.threat*.02);
- const hp=Math.round(d.hp*(d.boss?.55:2.1)*lvm*(elite?2.6:1));
- const e={type,x,y,hp,max:hp,spd:d.spd*.92*(elite?1.1:1),dmg:Math.round(d.dmg*1.15*dm*(elite?1.35:1)),r:d.boss?d.r*.8:d.r,boss:!!d.boss,elite,fly:!!d.fly,awake:!!o.awake,home:{x,y},
+ const hp=Math.round(d.hp*(d.boss?.55:1.6)*lvm*(elite?2.6:1));
+ const e={type,x,y,hp,max:hp,spd:d.spd*.92*(elite?1.1:1),dmg:Math.round(d.dmg*.95*dm*(elite?1.35:1)),r:d.boss?d.r*.8:d.r,boss:!!d.boss,elite,fly:!!d.fly,awake:!!o.awake,home:{x,y},
   st:0,stT:rnd(.5,2),cd:0,flash:0,kx:0,ky:0,ph:rnd(0,TAU),dir:0,slow:0,stun:0,burn:0,burnT:0,shot:rnd(1,2.5),dead:false,room:o.room,minion:o.minion};
  A.E.push(e);return e}
 function wakeRoom(r){if(!r||r.woke)return;r.woke=1;if(r.pack)for(const k of r.pack){let x,y,g=0;do{x=ri(r.x0+1,r.x1-1);y=ri(r.y0+1,r.y1-1);g++}while((solidT(tAt(A.L,x,y))||Math.hypot(x*TS-A.P.x,y*TS-A.P.y)<40)&&g<30);const e=advSpawn(k,x*TS+8,y*TS+8,{room:r});if(e){e.awake=true;e.spawnT=.45;FX2('anim','x_smoke',e.x,e.y+4,.4)}}}
@@ -186,26 +187,26 @@ function FX2(k,a,x,y,life,o={}){if(A.FX.length<200)A.FX.push(Object.assign({k,a,
 function advHit(e,d,kx=0,ky=0,o={}){
  if(e.dead)return;const st=A.st,E=st.E;let crit=false;
  if(o.melee){const cc=(st.melee.crit||0)+(E.critico||0);if(Math.random()<cc){d*=3;crit=true}}
- d=Math.max(1,Math.round(d*rnd(.9,1.1)));e.hp-=d;e.flash=.1;e.awake=true;
+ d=Math.max(1,Math.round(d*rnd(.9,1.1)));e.hp-=d;e.flash=.1;e.awake=true;if(o.melee)A.hs=Math.max(A.hs||0,crit?.09:.045);
  if(!e.boss){const kb=o.melee?(1+(st.melee.knock||0)+(E.empurrao||0)):1;e.kx+=kx*kb;e.ky+=ky*kb}
  if(SAVE.opt.nums&&A.NUM.length<40)A.NUM.push({x:e.x+rnd(-3,3),y:e.y-e.r*2-4,v:d,t:0,c:crit?'y':'w'});
- FX2('spark',null,e.x+rnd(-3,3),e.y-e.r-rnd(0,4),.14);sfx('hit');
+ FX2('spark',null,e.x+rnd(-3,3),e.y-e.r-rnd(0,4),.14);sfxA(o.melee?'hit':'ehit',{crit});if(crit)A.shake=Math.max(A.shake,.12);
  if(o.melee){if(E.fogo){e.burn=Math.max(e.burn,d*E.fogo);e.burnT=3}if(E.gelo)e.slow=Math.max(e.slow,E.gelo);if(st.melee.stun)e.stun=Math.max(e.stun,st.melee.stun);
-  if(E.rajada&&Math.random()<E.rajada){let cur=e;const seen=new Set([e]);for(let c=0;c<3;c++){let best=null,bd=60;for(const q of A.E){if(q.dead||seen.has(q))continue;const dd=Math.hypot(q.x-cur.x,q.y-cur.y);if(dd<bd){bd=dd;best=q}}if(!best)break;seen.add(best);FX2('bolt',null,best.x,best.y,.22,{from:[cur.x,cur.y]});advHit(best,d*.6);cur=best}sfx('thunder')}}
+  if(E.rajada&&Math.random()<E.rajada){let cur=e;const seen=new Set([e]);for(let c=0;c<3;c++){let best=null,bd=60;for(const q of A.E){if(q.dead||seen.has(q))continue;const dd=Math.hypot(q.x-cur.x,q.y-cur.y);if(dd<bd){bd=dd;best=q}}if(!best)break;seen.add(best);FX2('bolt',null,best.x,best.y,.22,{from:[cur.x,cur.y]});advHit(best,d*.6);cur=best}sfxA('magic')}}
  if(e.hp<=0)advKill(e)}
-function advKill(e){e.dead=true;A.kills++;sfx('kill');FX2('anim','x_smoke',e.x,e.y+4,.36,{s:e.boss?3:e.elite?2:1});
+function advKill(e){e.dead=true;A.kills++;sfxA('kill');A.hs=Math.max(A.hs||0,e.boss?.35:e.elite?.09:.05);FX2('anim','x_smoke',e.x,e.y+4,.36,{s:e.boss?3:e.elite?2:1});
  const st=A.st;if(st.E.vampiro){A.P.hp=Math.min(A.P.max,A.P.hp+st.E.vampiro)}
- A.xp+=e.boss?120:e.elite?14:3;
+ A.xp+=Math.round((e.boss?120:e.elite?14:3)*A.st.xpm);liveLevel();
  const L=A.L;if(Math.random()<(e.elite?1:.45))advDrop('coin',e.x,e.y,e.elite?ri(4,8):ri(1,2));if(Math.random()<.1)advDrop('arrows',e.x,e.y,ri(4,8));if(Math.random()<.05)advDrop('food',e.x,e.y);
  if(e.elite&&Math.random()<.5)advLoot(rollItem(L.lv,1.4),e.x,e.y);
- if(e.boss){A.bossDead=true;sfx('boom');A.shake=.6;A.flash=.6;for(let i=0;i<5;i++)FX2('anim','x_explosion',e.x+rnd(-20,20),e.y+rnd(-10,10),.45,{s:2,t:-i*.08});
+ if(e.boss){A.bossDead=true;sfxA('explo');setTimeout(()=>sfxA('success'),500);A.shake=.6;A.flash=.6;for(let i=0;i<5;i++)FX2('anim','x_explosion',e.x+rnd(-20,20),e.y+rnd(-10,10),.45,{s:2,t:-i*.08});
   for(let i=0;i<14;i++)advDrop('coin',e.x+rnd(-24,24),e.y+rnd(-20,20),ri(2,4));advLoot(rollItem(L.lv+2,2,null,1),e.x-14,e.y);advLoot(rollItem(L.lv+2,2),e.x+14,e.y);
-  advDrop('frag',e.x,e.y+6);const r=L.path[L.path.length-1];L.objs.push({k:'portal',x:r.cx*TS+8,y:(r.cy+2)*TS+8,tx:r.cx,ty:r.cy+2});
+  advDrop('frag',e.x,e.y+6);const r=L.path[L.path.length-1];let ptx=r.cx,pty=r.cy+2;search:for(let rad=0;rad<5;rad++)for(let dy=-rad;dy<=rad;dy++)for(let dx=-rad;dx<=rad;dx++){const x=r.cx+dx,y=r.cy+2+dy;if(tAt(L,x,y)===1&&tAt(L,x,y+1)===1&&!L.objs.some(o=>!o.gone&&o.tx===x&&o.ty===y)){ptx=x;pty=y;break search}}L.objs.push({k:'portal',x:ptx*TS+8,y:pty*TS+8,tx:ptx,ty:pty});
   for(const g of L.gates)if(g.bossLock){g.open=true;for(const [x,y] of g.cells)L.t[y*L.W+x]=1}
   completeStep('boss');playMus(MISSIONS[A.mi].mus)}
  if(e.spawner){}}
 function advDrop(k,x,y,v){A.LOOT.push({k,x:x+rnd(-4,4),y:y+rnd(-4,4),v,t:0,vy:-40,z:0})}
-function advLoot(it,x,y){A.LOOT.push({k:'item',it,x,y,t:0,z:0,vy:-60});if(it.r>=1)sfx('chest')}
+function advLoot(it,x,y){A.LOOT.push({k:'item',it,x,y,t:0,z:0,vy:-60});if(it.r===2)sfxA('uniq');else if(it.r===1)sfxA('rare')}
 /* ---------- objetivos ---------- */
 const STEPTXT={braziers:'Acenda os braseiros',plates:'Pise em todas as placas',orbs:'Toque as esferas na ordem do mural',key:'Encontre a chave dourada',spawners:'Destrua as lanternas malditas',rescue:'Liberte os aldeões',ambush:'Sobreviva à emboscada',boss:'Derrote o guardião'};
 function curStep(){const L=A.L;return L.steps[L.step]}
@@ -215,7 +216,12 @@ function stepProgress(kind,amt=1){const s=curStep();const L=A.L;
  const st=L.steps.find(x=>x.k===kind&&!x.done);if(!st)return;st.n=Math.min(st.need,st.n+amt);if(st===s)toast(STEPTXT[kind]+` ${st.n}/${st.need}`,1500);if(st.n>=st.need)completeStep(kind);else updObjective()}
 function completeStep(kind){const L=A.L;const st=L.steps.find(x=>x.k===kind&&!x.done);if(!st)return;st.done=true;
  const gi=L.gates.findIndex(g=>g.step===L.steps.indexOf(st));if(gi>=0&&!L.gates[gi].lock)openGate(L.gates[gi]);
- while(L.step<L.steps.length&&L.steps[L.step].done)L.step++;sfx('evo');updObjective();
+ while(L.step<L.steps.length&&L.steps[L.step].done)L.step++;sfxA('success');updObjective();
  if(kind!=='boss')toast('Objetivo concluído! '+(gi>=0&&L.gates[gi].lock?'Agora abra a porta trancada.':'Um caminho se abriu.'),2400)}
-function openGate(g){if(g.open)return;g.open=true;const L=A.L;for(const [x,y] of g.cells){L.t[y*L.W+x]=1;FX2('anim','x_smoke',x*TS+8,y*TS+12,.4);for(let i=0;i<3;i++)A.PRT.push({x:x*TS+8,y:y*TS+8,vx:rnd(-30,30),vy:rnd(-50,-10),t:rnd(.3,.6),c:'#a89878'})}A.shake=.25;sfx('boom')}
+function openGate(g){if(g.open)return;g.open=true;const L=A.L;sfxA('stone');for(const [x,y] of g.cells){L.t[y*L.W+x]=1;FX2('anim','x_smoke',x*TS+8,y*TS+12,.4);for(let i=0;i<3;i++)A.PRT.push({x:x*TS+8,y:y*TS+8,vx:rnd(-30,30),vy:rnd(-50,-10),t:rnd(.3,.6),c:'#a89878'})}A.shake=.25}
 function closeGates(){const L=A.L;for(const g of L.gates){if(g.open)continue;for(const [x,y] of g.cells)if(L.t[y*L.W+x]===1)L.t[y*L.W+x]=2}}
+
+// sobe de nível no meio da missão (o XP só é gravado no fim, mas a festa é na hora)
+function liveLevel(){const s=advSave();let lv=s.lvl,xp=s.xp+A.xp;while(xp>=advNeed(lv)){xp-=advNeed(lv);lv++}if(A.lvSeen==null)A.lvSeen=s.lvl;
+ if(lv>A.lvSeen){A.lvSeen=lv;sfxA('lvl');toast(`Nível ${lv}! +1 ponto de encantamento`,2200);A.flash=.25;A.P.heal=(A.P.heal||0)+A.P.max*.3;
+  if(typeof R3!=='undefined'&&R3&&R3.level){const x=A.P.x/TS,z=A.P.y/TS,h=hAt(A.P.x,A.P.y);for(let i=0;i<40;i++){const a=i/40*TAU;part(x+Math.cos(a)*.7,h+rnd(0,.3),z+Math.sin(a)*.5,{vy:rnd(3,6),g:1,c:pick([0xffd24a,0xfff0a0,0xffffff]),life:1,s:.09,glow:1})}FX2('ring',null,A.P.x,A.P.y,.6,{r:40})}}}

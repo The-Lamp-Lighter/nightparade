@@ -104,7 +104,7 @@ function modeArt(kind){const [c,g]=cnv(120,70);
 let MODEART=null;
 /* ---------- tela inicial (dois modos) ---------- */
 H.menu=()=>{
- $('toast').classList.remove('on');mode='menu';screen='home';GK='menu';A=null;MB=null;hud.classList.remove('on');hideAdvHud();ovl.className='on menu';bg(1);playMus('menu');
+ $('toast').classList.remove('on');r3Leave();stopAmb();mode='menu';screen='home';GK='menu';A=null;MB=null;hud.classList.remove('on');hideAdvHud();ovl.className='on menu';bg(1);playMus('menu');
  if(!PROFS.cur||!SAVE.profile.name){H.newProfile(true);return}
  if(!THUMBS)THUMBS=STAGES.map((_,i)=>stageThumb(i));if(!MODEART)MODEART={h:modeArt('horde'),a:modeArt('adv')};
  if(!heroOpen(SAVE.char))SAVE.char='akane';
@@ -199,6 +199,8 @@ function advFinish(win,quit){if(!A||A.done)return;A.done=true;mode='over';AIN.at
  s.merch=[];const accXp=Math.round(xp*.8);let aups=addAccXp(accXp);const achs=checkAch();for(const a of achs)aups=aups.concat(addAccXp(a.xp));
  for(const a of achs)notes+=`<div class="card evo" style="cursor:default"><img src="${icon(a.ic)}" alt=""><div><b>Conquista: ${a.n}</b><p>${a.d}</p></div></div>`;
  for(const u of aups)notes+=`<div class="card upd" style="cursor:default"><img src="${icon('star')}" alt=""><div><b>Conta nível ${u.lvl}!</b><p>+${u.coins} moedas${u.title?` · título: ${u.title}`:''}</p></div></div>`;
+ const resc=A.rescued||[];if(resc.length){vilaSave().vila.ppl.push(...resc);notes+=`<div class="card" style="cursor:default"><img src="${face(resc[0])}" alt=""><div><b>${resc.length} aldeão${resc.length>1?'s':''} a caminho do acampamento</b><p>Construa casas na Vila para eles morarem.</p></div></div>`}
+ {const sv=vilaSave();let fl=0,exn=0;for(let i=0;i<L.W*L.H;i++)if(L.t[i]===1||L.t[i]===2){fl++;if(L.ex[i])exn++}const b=sv.best[mi]||{};sv.best[mi]={ex:Math.max(b.ex||0,Math.round(exn/Math.max(1,fl)*100)),ch:Math.max(b.ch||0,A.chests),chT:L.chestsTotal,sec:Math.max(b.sec||0,A.secrets),secT:Math.max(b.secT||0,L.secretsTotal)}}
  save();sfx(win?'win':'lose');MUS.pause();musKey='';
  const end=win&&mi===7&&first;
  const A0=A;setTimeout(()=>{if(A!==A0||mode!=='over')return;ovl.className='on';ovl.style.background='';ovl.innerHTML=`<h2>${win?'Missão concluída!':quit?'Missão abandonada':'Você caiu…'}</h2><p class="hint" style="margin-top:-4px">${M.n} · Ameaça ${A.threat+1}</p>
@@ -217,14 +219,30 @@ function drawCampBg(now){ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled
  const s=advSave();const nf=Object.keys(s.frags).length;for(let i=0;i<8;i++){const a=-Math.PI/2+i/8*TAU;const x=cx+Math.cos(a)*14,y=cy-58+Math.sin(a)*8;if(i<nf){glow('gold','s',x,y,.7+.2*Math.sin(now*3+i));ctx.fillStyle='#fff2b0';ctx.fillRect(Math.round(x)-1,Math.round(y)-1,3,3)}else{ctx.fillStyle='#4a3a66';ctx.fillRect(Math.round(x),Math.round(y),2,2)}}
  ctx.fillStyle='rgba(14,10,40,.5)';ctx.fillRect(0,0,VW,VH);ctx.globalCompositeOperation='lighter';glow('gold','l',cx,cy+4,.35+.08*Math.sin(now*9));ctx.globalCompositeOperation='source-over';
  for(let i=0;i<6;i++){const t=(now*.6+i/6)%1;ctx.fillStyle=`rgba(255,${180+i*10|0},90,${1-t})`;ctx.fillRect(Math.round(cx+Math.sin(now*2+i*2)*5*t),Math.round(cy+8-t*40),1,1)}}
-H.adv=()=>{sfx('click');GK='advmenu';A=null;mode='menu';screen='adv';hud.classList.remove('on');hideAdvHud();ovl.className='on menu';bg(1);playMus('menu');const s=advSave(),st=advStats();
+H.adv=()=>{sfx('click');if(R3&&R3.level&&!R3.camp)r3Leave();stopAmb();GK='advmenu';A=null;mode='menu';screen='adv';hud.classList.remove('on');hideAdvHud();ovl.className='on menu';bg(0);playMus('camp');const s=advSave(),st=advStats();const ok3=r3Camp();const HC=CH[SAVE.char],HL=HERO_LORE[SAVE.char];
  const nNew=s.inv.filter(i=>i.nw).length;const nf=Object.keys(s.frags).length;
  ovl.className='on menu camp';ovl.innerHTML=`<h2 style="margin-top:4px">Acampamento</h2><p class="hint" style="margin-top:-6px">${nf<8?`Fragmentos da Lanterna Eterna: ${nf}/8`:'A Lanterna Eterna foi restaurada!'}</p>
- <div class="pnl prof" style="cursor:default"><img src="${face(st.look)}" alt="" style="width:64px;height:64px;border:3px solid #000;background:#3a2c52"><div style="flex:1"><b>Nível ${s.lvl}</b><div class="accbar"><i style="width:${Math.round(s.xp/advNeed(s.lvl)*100)}%"></i></div><small>Poder ${st.power} · ${s.pts} ponto${s.pts!==1?'s':''} de encantamento · <span class="coins">${CI} ${SAVE.coins}</span></small></div></div>
- <div style="flex:1;min-height:min(170px,20vh)"></div>
+ <div class="pnl prof" onclick="H.advHero()"><img src="${face(st.look)}" alt="" style="width:64px;height:64px;border:3px solid #000;background:#3a2c52"><div style="flex:1"><b>${HC.n} <span style="font:9px NP;color:var(--mut)">Nv ${s.lvl}</span></b><small style="color:#ffcf4a">${HL?HL.h:HC.t} · trocar ▸</small><div class="accbar"><i style="width:${Math.round(s.xp/advNeed(s.lvl)*100)}%"></i></div><small>Poder ${st.power} · ${s.pts} ponto${s.pts!==1?'s':''} de encantamento · <span class="coins">${CI} ${SAVE.coins}</span></small></div></div>
+ <div style="flex:1;min-height:min(${ok3?260:170}px,${ok3?34:20}vh)"></div>
  <div class="row"><button class="pri big" onclick="H.advWorld()">Mapa da Jornada</button></div>
+ <p class="hint" style="margin:0 0 2px">Toque na sua cabana, na mesa de mapas ou no mercador.</p><div class="row"><button onclick="H.vila()">Vila${vilaSave().vila.ppl.length>vilaCap()?` <span style="color:#ffcf4a">(${vilaSave().vila.ppl.length-vilaCap()} sem casa)</span>`:''}</button><button onclick="H.casa()">Cabana</button></div>
  <div class="row"><button onclick="H.advInv('camp')">Equipamento${nNew?` <span style="color:#8ff0b0">(${nNew} novo${nNew>1?'s':''})</span>`:''}</button><button onclick="H.advShop()">Mercador</button></div>
  <div class="row"><button onclick="H.menu()">Voltar ao início</button></div>`;ovl.scrollTop=0};
+/* ---------- escolha do herói ---------- */
+let heroSel=null;
+H.advHero=()=>{sfx('click');screen='advhero';if(heroSel==null)heroSel=SAVE.char;bg(0);
+ ovl.className='on menu';ovl.innerHTML=`<h2>Heróis</h2><p class="hint" style="margin-top:-6px">Cada herói tem sua história e um jeito próprio de lutar. Os mesmos heróis valem no Enxame.</p>
+ <div class="grid">${Object.keys(CH).map(k=>{const o=heroOpen(k);return`<div class="gi ${heroSel===k?'sel':''}" style="${heroSel===k?'box-shadow:inset 0 0 0 2px #ffcf4a':''}" onclick="H.advHeroPick('${k}')"><img src="${face(CH[k].spr)}" alt="" style="${o?'':'filter:brightness(0) opacity(.5)'}"><b style="font:9px NP;display:block;margin-top:3px">${o?CH[k].n:'???'}</b></div>`}).join('')}</div>
+ <div id="hdet"></div><div class="row"><button onclick="H.adv()">Voltar</button></div>`;H.advHeroPick(heroSel,1)};
+H.advHeroPick=(k,silent)=>{if(!silent)sfx('click');heroSel=k;document.querySelectorAll('.grid .gi').forEach((el,i)=>{const kk=Object.keys(CH)[i];el.style.boxShadow=kk===k?'inset 0 0 0 2px #ffcf4a':''});
+ const c=CH[k],o=heroOpen(k),HL=HERO_LORE[k];const pk=Object.keys(c.perk||{}).map(p=>HERO_ADV[p]).filter(Boolean);
+ const bar=(v,mx)=>`<span style="display:inline-block;width:70px;height:6px;background:#140c1e;border:1px solid #000;vertical-align:middle"><i style="display:block;height:100%;width:${Math.round(clamp(v/mx,0,1)*100)}%;background:#ffcf4a"></i></span>`;
+ $('hdet').innerHTML=`<div class="pnl" style="margin-top:10px"><div style="display:flex;gap:10px;align-items:center"><img src="${face(c.spr)}" alt="" style="width:72px;height:72px;border:3px solid #000;background:#3a2c52;${o?'':'filter:brightness(0) opacity(.5)'}"><div><b style="font:27px NP;display:block">${o?c.n:'???'}</b><small style="color:#ffcf4a">${o&&HL?HL.h:c.t}</small></div></div>
+ ${o?`<p style="font-size:14px;line-height:1.55;margin:8px 0">${HL?HL.s:c.d}</p>${HL?`<p style="font-size:13px;color:#cfc4e0;font-style:italic;margin:4px 0">"${HL.q}"</p>`:''}
+ <div style="font-size:12px;color:var(--mut);display:grid;grid-template-columns:auto auto;gap:3px 10px;margin-top:6px"><span>Vida</span>${bar(c.hp,180)}<span>Velocidade</span>${bar(c.spd,1.3)}<span>Força</span>${bar(c.dmg,1.3)}<span>Armadura</span>${bar(c.armor,3)}</div>
+ ${pk.length?`<p style="font-size:13px;margin:8px 0 0;color:#8ff0b0">Na Aventura: ${pk.join(' · ')}</p>`:''}
+ <div class="row"><button class="pri" onclick="H.advHeroSet('${k}')" ${SAVE.char===k?'disabled':''}>${SAVE.char===k?'Escolhido':'Escolher '+c.n}</button></div>`:`<p class="hint" style="font-size:14px">Para liberar: ${c.un.t}${c.un.k==='buy'?` (no Enxame, tela de Heróis)`:''}</p>`}</div>`};
+H.advHeroSet=k=>{if(!heroOpen(k))return;SAVE.char=k;SAVE.seen[k]=1;save();sfx('buy');if(R3&&R3.camp)campHero();toast(`${CH[k].n} vai para a aventura!`,1400);H.advHeroPick(k,1)};
 /* ---------- mapa da jornada ---------- */
 const NODEPOS=[[.22,.86],[.55,.8],[.8,.66],[.5,.56],[.2,.5],[.32,.3],[.66,.32],[.5,.12],[.85,.9],[.12,.17]];
 let wsel=null;
@@ -239,10 +257,14 @@ function worldMapCanvas(){const W=240,Hh=320;const [c,g]=cnv(W,Hh);g.fillStyle='
  for(let i=8;i<10;i++){if(!s.secrets['m'+i])continue;const [nx,ny]=NODEPOS[i];land(nx*W,ny*Hh,20,'#c8b080');land(nx*W,ny*Hh,17,'#e8c870')}
  // caminhos pontilhados
  g.fillStyle='#3a2410';for(let i=0;i<7;i++){if(i+1>=s.unl+0&&i+1>s.unl-1&&i+1>=s.unl)continue;const [ax,ay]=NODEPOS[i],[bx,by]=NODEPOS[i+1];const n=14;for(let k=1;k<n;k++){if(k%2)continue;g.fillRect(Math.round((ax+(bx-ax)*k/n)*W)-1,Math.round((ay+(by-ay)*k/n)*Hh)-1,3,3)}}
+ // caminhos percorridos em dourado
+ g.fillStyle='#ffd24a';for(let i=0;i<7;i++){if(s.done[i]==null||s.done[i+1]==null&&i+1>=s.unl)continue;if(s.done[i]==null)continue;const [ax,ay]=NODEPOS[i],[bx,by]=NODEPOS[i+1];if(i+1>=s.unl)continue;const n=14;for(let k=1;k<n;k++){if(k%2)continue;g.fillRect(Math.round((ax+(bx-ax)*k/n)*W)-1,Math.round((ay+(by-ay)*k/n)*Hh)-1,3,3)}}
+ // névoa onde ainda não fomos
+ for(let i=0;i<8;i++){if(i<s.unl)continue;const [nx,ny]=NODEPOS[i];for(let j=0;j<14;j++){const a=j/14*TAU,r=8+hash2(i,j,3)*16;const gr=g.createRadialGradient(nx*W+Math.cos(a)*r,ny*Hh+Math.sin(a)*r*.7,0,nx*W+Math.cos(a)*r,ny*Hh+Math.sin(a)*r*.7,18);gr.addColorStop(0,'rgba(230,236,245,.55)');gr.addColorStop(1,'rgba(230,236,245,0)');g.fillStyle=gr;g.fillRect(0,0,W,Hh)}}
  // moldura
  g.strokeStyle='#6a4a2a';g.lineWidth=4;g.strokeRect(2,2,W-4,Hh-4);g.fillStyle='#e8d8b0';g.font='9px NP';
  return c.toDataURL()}
-H.advWorld=()=>{sfx('click');screen='advworld';bg(0);const s=advSave();
+H.advWorld=()=>{sfx('click');screen='advworld';bg(0);ovl.className='on menu';const s=advSave();
  const nodes=MISSIONS.map((M,i)=>{const sec=i>=8;if(sec&&!s.secrets['m'+i])return'';const lock=!sec&&i>=s.unl;const done=s.done[i]!=null;const [x,y]=NODEPOS[i];const th=THUMBS?THUMBS[M.st]:'';
   return`<div class="node ${lock?'lock':''} ${!lock&&!done?'av':''} ${wsel===i?'sel':''}" style="left:${x*100}%;top:${y*100}%;background-image:url(${th})" onclick="H.advPick(${i})">${done?`<i>${s.done[i]+1}</i>`:''}<em>${lock?'???':(sec?'★ ':'')+M.n.replace(/^(Vila|Templo|Picos|Gruta|Forja|Cripta|Portões|Covil|Jardim|Bosque) (d[aoe]s? )?/,'')}</em></div>`}).join('');
  ovl.innerHTML=`<h2>Mapa da Jornada</h2><div class="wmap"><canvas id="wmc"></canvas>${nodes}</div><div id="mcard"></div><div class="row"><button onclick="H.adv()">Voltar ao acampamento</button></div>`;
@@ -253,6 +275,7 @@ H.advPick=(i,silent)=>{const s=advSave();if(i<8&&i>=s.unl)return;if(!silent)sfx(
  $('mcard').innerHTML=`<div class="pnl" style="margin-top:10px"><b style="font:27px NP;display:block">${M.secret?'★ ':''}${M.n}</b><p style="font-size:13px;line-height:1.5;margin:6px 0">${M.intro}</p>
  <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--mut)"><span>Objetivos: ${M.steps.map(k=>STEPTXT[k].split(' ').slice(0,2).join(' ')).join(' → ')}</span></div>
  <div class="stg" style="cursor:default;margin-top:8px"><button onclick="H.advThreat(${i},-1)" ${th<=0?'disabled':''}>◀</button><div style="flex:1;text-align:center"><b>Ameaça ${th+1}</b><span>Poder recomendado ${rec} · o seu é <span style="color:${st.power>=rec?'#8ff0b0':'#ff8a7a'}">${st.power}</span></span></div><button onclick="H.advThreat(${i},1)" ${th>=maxT?'disabled':''}>▶</button></div>
+ ${(()=>{const b=vilaSave().best[i];if(!b)return'<p class="hint" style="margin:6px 0 0">Ainda não explorada.</p>';const pc=b.ex;return`<div style="margin-top:8px"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut)"><span>Explorado</span><span>${pc}%</span></div><div class="accbar"><i style="width:${pc}%"></i></div><div style="display:flex;gap:12px;font-size:12px;margin-top:4px;color:#e2dbee"><span>📦 Baús ${b.ch}/${b.chT}</span><span>✦ Segredos ${b.sec}/${b.secT}</span></div></div>`})()}
  <div class="row"><button class="pri big" onclick="H.advGo(${i})">Partir</button></div>${s.done[i]!=null?`<p class="hint">Concluída até a Ameaça ${s.done[i]+1}. Ameaças maiores dão itens mais fortes.</p>`:''}</div>`};
 H.advThreat=(i,d)=>{const s=advSave();const maxT=Math.min(9,(s.done[i]??-1)+1);s.threat[i]=clamp((s.threat[i]||0)+d,0,maxT);save();sfx('click');H.advPick(i,1)};
 H.advGo=i=>{sfx('click');const s=advSave(),M=MISSIONS[i];save();showLoading({title:M.n,sub:`Ameaça ${(s.threat[i]||0)+1}`,art:THUMBS?THUMBS[M.st]:'',spr:advStats().look,min:900},()=>{ovl.className='';ovl.innerHTML='';advStartMission(i,s.threat[i]||0)})};
@@ -267,7 +290,7 @@ function itemLines(it){const b=baseOf(it),pm=pmul(it.p);const L=[];
  if(it.t==='art'){L.push(b.d);L.push(`Recarga ${b.cd}s · força ×${pm.toFixed(2)}`)}
  if(b.uniq&&b.ench)for(const e of b.ench)L.push(`<span style="color:#ffb83a">Poder único: ${ENCH[e].n} — ${ENCH[e].d(ENCH[e].v[1])}</span>`);
  return L}
-H.advInv=back=>{if(back)invBack=back;sfx('click');bg(0);screen='advinv';const s=advSave(),st=advStats();
+H.advInv=back=>{if(back)invBack=back;sfx('click');bg(0);screen='advinv';if(!A)ovl.className='on menu';const s=advSave(),st=advStats();
  const slots=[['melee','Arma'],['ranged','Arco'],['armor','Armad.'],['a0','Art. 1'],['a1','Art. 2'],['a2','Art. 3']];
  const ord={melee:0,ranged:1,armor:2,art:3};const items=s.inv.slice().sort((a,b)=>ord[a.t]-ord[b.t]||b.p-a.p||b.r-a.r);
  ovl.innerHTML=`<h2>Equipamento</h2><p class="hint" style="margin-top:-6px">Poder ${st.power} · Vida ${st.hp} · ${s.pts} ponto${s.pts!==1?'s':''} de encantamento</p>
@@ -293,9 +316,9 @@ H.salvage=id=>{const s=advSave(),it=itemById(id);if(!it||equippedSlot(it))return
  ovl.querySelector('#idet').insertAdjacentHTML('beforeend',`<div class="pnl" style="margin-top:6px"><p style="margin:0;font-size:14px">Desmontar dá <b class="coins">${c} moedas</b>${back?` e devolve <b>${back} ponto${back>1?'s':''}</b>`:''}. Não dá para desfazer.</p><div class="row"><button onclick="H.invPick(${id})">Cancelar</button><button class="red" onclick="H.salvageOk(${id})">Desmontar</button></div></div>`)};
 H.salvageOk=id=>{const s=advSave(),it=itemById(id);if(!it||equippedSlot(it))return;const back=it.en.reduce((t,e)=>t+(e.l*(e.l+1)/2),0);SAVE.coins+=Math.round(5+it.p*2*(it.r+1));s.pts+=back;s.inv=s.inv.filter(x=>x.id!==id);invSel=null;save();sfx('coin');H.advInv()};
 /* ---------- mercador ---------- */
-const itemPrice=it=>Math.round((25+it.p*7)*Math.pow(it.r+1,1.5));
-H.advShop=()=>{sfx('click');bg(0);screen='advshop';const s=advSave();const lv=Math.max(1,...Object.keys(s.done).map(k=>MISSIONS[k].lvl+s.done[k]*3),1);
- if(!s.merch||!s.merch.length){s.merch=[rollItem(lv,1.3,"melee"),rollItem(lv,1.3,"ranged"),rollItem(lv,1.3,"armor"),rollItem(lv,1.3,"art")];save()}
+const itemPrice=it=>Math.round((25+it.p*7)*Math.pow(it.r+1,1.5)*(1-(vilaBonus().shop||0)));
+H.advShop=()=>{sfx('click');bg(0);screen='advshop';ovl.className='on menu';const s=advSave();const lv=Math.max(1,...Object.keys(s.done).map(k=>MISSIONS[k].lvl+s.done[k]*3),1);
+ if(!s.merch||!s.merch.length){s.merch=[rollItem(lv,1.3,"melee"),rollItem(lv,1.3,"ranged"),rollItem(lv,1.3,"armor"),rollItem(lv,1.3,"art")];if(vilaBonus().slot)s.merch.push(rollItem(lv,1.8));save()}
  const myst=60+lv*8;
  ovl.innerHTML=`<h2>Mercador</h2><p class="hint" style="margin-top:-6px">O estoque muda depois de cada missão. Você tem <span class="coins">${CI} ${SAVE.coins}</span>.</p>
  ${s.merch.map((it,j)=>it?`<div class="shop"><div class="it" style="--rc:${RAR[it.r].c};width:48px;flex:none"><img src="${itemIcon(it)}" alt=""><b>${it.p}</b></div><div><b style="color:${RAR[it.r].c}">${itemName(it)}</b><span>${RAR[it.r].n} · ${SLOTN[it.t]} · Poder ${it.p}</span></div><button onclick="H.mBuy(${j})" ${SAVE.coins<itemPrice(it)?'disabled':''}>${itemPrice(it)}</button></div>`:`<div class="shop"><div><b>Vendido</b></div></div>`).join('')}

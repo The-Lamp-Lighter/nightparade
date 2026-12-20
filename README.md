@@ -5,7 +5,7 @@ Ninjas, monges e magos enfrentam o desfile dos cem demônios do folclore japonê
 
 **Enxame**: sobrevivência contra hordas, com melhorias a cada nível.
 
-**Aventura** (desde a 1.2.0): masmorras geradas a cada partida, no estilo dungeon crawler.
+**Aventura** (desde a 1.2.0, em 3D desde a 1.3.0): masmorras geradas a cada partida, no estilo dungeon crawler, em 2.5D: os personagens, árvores e objetos são "cartões" com a arte do pacote num palco 3D com luz de tochas, sombras e pós-efeitos (brilho, desfoque nas bordas, vinheta, cor por bioma), feito com three.js.
 - 8 missões de história + 2 missões secretas (achadas por pedaços de mapa)
 - enigmas: braseiros, placas de pressão, esferas na ordem do mural, chave e porta trancada
 - salas secretas atrás de paredes rachadas ou alavancas, baús comuns, grandes e dourados
@@ -31,7 +31,8 @@ Arte, música e efeitos sonoros: **Ninja Adventure**, de Pixel-boy e AAA, licen�
 | --- | --- |
 | `game/` | O jogo pronto. É daqui que o app baixa as atualizações. |
 | `src/game.html` | O código do jogo (edite aqui). |
-| `src/adv_*.js` | O modo Aventura (dados, gerador de masmorras, jogo e telas). Entram no jogo pelo `tools/build.py`. |
+| `src/adv_*.js`, `src/adv3d.js` | O modo Aventura (dados, gerador de masmorras, jogo, sons, mundo 3D e telas). Entram no jogo pelo `tools/build.py`. |
+| `build/three.iife.js` | three.js 0.187 reduzido (gerado de `tools/three-entry.js` com esbuild). |
 | `build/` | Arte, sons, músicas e fonte já recortados do pacote. |
 | `tools/` | Scripts que montam o jogo e o ícone. |
 | `app/` | O aplicativo Android (Capacitor) que roda o jogo e busca atualizações. |

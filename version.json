@@ -1,6 +1,6 @@
 {
- "version": "1.2.1",
+ "version": "1.5.0",
  "apk": 2,
- "notes": "Novo modo Aventura: masmorras, enigmas, baús, salas secretas, equipamentos e encantamentos! Tela inicial com dois modos, botão de sair, telas de carregamento novas e várias correções.",
+ "notes": "Vila no acampamento: construa casas, loja, templo e mais com os aldeões que você salvar. Decore sua cabana. Mapa mostra o quanto você explorou.",
  "apkUrl": "https://github.com/The-Lamp-Lighter/nightparade/releases/latest"
 }

@@ -1,52 +1,124 @@
 {
- "version": "1.2.1",
+ "version": "1.5.0",
  "apk": 2,
- "notes": "Novo modo Aventura: masmorras, enigmas, baús, salas secretas, equipamentos e encantamentos! Tela inicial com dois modos, botão de sair, telas de carregamento novas e várias correções.",
+ "notes": "Vila no acampamento: construa casas, loja, templo e mais com os aldeões que você salvar. Decore sua cabana. Mapa mostra o quanto você explorou.",
  "apkUrl": "https://github.com/The-Lamp-Lighter/nightparade/releases/latest",
  "files": {
   "index.html": {
-   "h": "bf616643da4ff964",
-   "s": 1524137
+   "h": "34e886e1e4e3c84f",
+   "s": 2493485
+  },
+  "music/amb_wind.ogg": {
+   "h": "2de6ab86ed8863cc",
+   "s": 76659
   },
   "music/s3.ogg": {
-   "h": "682cac18e04935e1",
+   "h": "6ab2260402aa2158",
    "s": 362458
   },
+  "music/amb_wave.ogg": {
+   "h": "923fec5f827fb0d3",
+   "s": 72676
+  },
+  "music/a1.ogg": {
+   "h": "c18a4ad4581fb823",
+   "s": 174569
+  },
+  "music/a9.ogg": {
+   "h": "30c5cb5736f8e2be",
+   "s": 442031
+  },
+  "music/amb_river.ogg": {
+   "h": "2a76c486133fd094",
+   "s": 83725
+  },
   "music/s5.ogg": {
-   "h": "ed1795eef266d13f",
+   "h": "960a26f63088b4a3",
    "s": 154219
   },
+  "music/a6.ogg": {
+   "h": "22bdafe4fe928ae3",
+   "s": 442941
+  },
   "music/s6.ogg": {
-   "h": "c23f27f9fe5c247d",
+   "h": "2bc1a6be2a5a9ca3",
    "s": 442941
   },
   "music/s0.ogg": {
-   "h": "e1e801b8de49b54a",
+   "h": "a126bc486d14ef8b",
    "s": 420295
   },
+  "music/amb_storm.ogg": {
+   "h": "7bf2ca10f853ae80",
+   "s": 55470
+  },
   "music/s4.ogg": {
-   "h": "1d1a775f0934a6c4",
+   "h": "0f1b2ff7c1089fcf",
    "s": 188062
   },
   "music/s7.ogg": {
-   "h": "1a3b8d1f9ab087c5",
+   "h": "dbbd3900a703d0df",
    "s": 290006
   },
+  "music/a0.ogg": {
+   "h": "a68b520d679413ad",
+   "s": 270827
+  },
+  "music/a7.ogg": {
+   "h": "dfed3a5fd70e2c43",
+   "s": 290980
+  },
+  "music/a2.ogg": {
+   "h": "4e64cfb5c932151a",
+   "s": 240423
+  },
+  "music/a4.ogg": {
+   "h": "574668f9c110f619",
+   "s": 209907
+  },
   "music/boss.ogg": {
-   "h": "079cf08accd62082",
+   "h": "d3c02e668c4bcb56",
    "s": 433797
   },
+  "music/amb_rain.ogg": {
+   "h": "0368d5bc83b6ee9a",
+   "s": 26703
+  },
+  "music/a5.ogg": {
+   "h": "029edb645d33662b",
+   "s": 152707
+  },
+  "music/atense.ogg": {
+   "h": "aef3d86b6c23a60a",
+   "s": 127969
+  },
+  "music/camp.ogg": {
+   "h": "6f37a886b6087298",
+   "s": 338782
+  },
   "music/menu.ogg": {
-   "h": "472d9662965ef5b1",
+   "h": "01b4144d31ace947",
    "s": 373647
   },
+  "music/afight.ogg": {
+   "h": "faa25f215c901466",
+   "s": 154219
+  },
   "music/s1.ogg": {
-   "h": "cf3e6df4a5e3c26c",
+   "h": "05b867dff59b32eb",
    "s": 442031
   },
+  "music/a8.ogg": {
+   "h": "cde80063d717e166",
+   "s": 309460
+  },
   "music/s2.ogg": {
-   "h": "882db6d3a6b238fd",
+   "h": "630570b8357ec36a",
    "s": 240423
+  },
+  "music/a3.ogg": {
+   "h": "0d35830c8adb94c3",
+   "s": 87686
   }
  }
 }

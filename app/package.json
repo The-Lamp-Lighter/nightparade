@@ -1,0 +1,16 @@
+{
+  "name": "night-parade",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Night Parade — app Android (Capacitor) que roda o jogo e busca atualizações no GitHub",
+  "scripts": {
+    "sync": "node tools/prepare-www.js && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}

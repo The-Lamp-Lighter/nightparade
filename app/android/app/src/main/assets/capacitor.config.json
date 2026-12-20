@@ -1,0 +1,8 @@
+{
+	"appId": "io.github.thelamplighter.nightparade",
+	"appName": "Night Parade",
+	"webDir": "www",
+	"android": {
+		"backgroundColor": "#120d1a"
+	}
+}

@@ -1,0 +1,52 @@
+{
+ "version": "1.0.0",
+ "apk": 1,
+ "notes": "Primeira versão do Night Parade.",
+ "apkUrl": "https://github.com/The-Lamp-Lighter/night-parade/releases/latest",
+ "files": {
+  "index.html": {
+   "h": "3ac09886fc96b991",
+   "s": 1153412
+  },
+  "music/s3.ogg": {
+   "h": "682cac18e04935e1",
+   "s": 362458
+  },
+  "music/s5.ogg": {
+   "h": "ed1795eef266d13f",
+   "s": 154219
+  },
+  "music/s6.ogg": {
+   "h": "c23f27f9fe5c247d",
+   "s": 442941
+  },
+  "music/s0.ogg": {
+   "h": "e1e801b8de49b54a",
+   "s": 420295
+  },
+  "music/s4.ogg": {
+   "h": "1d1a775f0934a6c4",
+   "s": 188062
+  },
+  "music/s7.ogg": {
+   "h": "1a3b8d1f9ab087c5",
+   "s": 290006
+  },
+  "music/boss.ogg": {
+   "h": "079cf08accd62082",
+   "s": 433797
+  },
+  "music/menu.ogg": {
+   "h": "472d9662965ef5b1",
+   "s": 373647
+  },
+  "music/s1.ogg": {
+   "h": "cf3e6df4a5e3c26c",
+   "s": 442031
+  },
+  "music/s2.ogg": {
+   "h": "882db6d3a6b238fd",
+   "s": 240423
+  }
+ }
+}

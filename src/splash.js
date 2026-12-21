@@ -3,24 +3,25 @@
 // as letras são carimbadas uma a uma e, no fim, a noite cai: o papel vira o roxo do Night Parade,
 // a lua fica dourada e o sino do templo toca. Toque (ou botão voltar) pula.
 /*SPLASH_ART*/
-let SPLASH_ON=false;
+let SPLASH_ON=false,SPLASH_RES=null,SPLASH_P=Promise.resolve();
 function splashEnd(fast){
   const d=document.getElementById('splash');if(!d||d.__end)return;d.__end=1;SPLASH_ON=false;
   d.style.transition='opacity '+(fast?'.15s':'.35s')+' ease-in';d.style.opacity='0';
-  setTimeout(()=>d.remove(),fast?200:400);
+  setTimeout(()=>{d.remove();if(SPLASH_RES){const r=SPLASH_RES;SPLASH_RES=null;r()}},fast?200:400);
 }
 function splashStart(){
   let off=false;try{off=navigator.webdriver&&!/[?&]splash=1/.test(location.search)}catch(e){}
   if(off)return;
+  SPLASH_P=new Promise(r=>{SPLASH_RES=r});setTimeout(()=>{if(SPLASH_RES){const r=SPLASH_RES;SPLASH_RES=null;r()}},7000);
   const A=SPLASH_ART,sv=(k,cls,extra)=>{const v=A[k],b=v.vb,ds=Array.isArray(v.d)?v.d:[v.d];
     return`<svg class="${cls}" viewBox="0 0 ${b[2]} ${b[3]}" style="aspect-ratio:${b[2]}/${b[3]}" shape-rendering="geometricPrecision">${extra||''}${ds.map((p,i)=>`<path class="g" style="--i:${i}" fill-rule="evenodd" d="${p}"/>`).join('')}</svg>`};
   const PAT='<defs><pattern id="sphf" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="6" height="6"/><rect x="6" y="6" width="6" height="6"/></pattern></defs>';
   document.head.insertAdjacentHTML('beforeend',`<style>
-#splash{--paper:#f3f2ef;--ink:#0e1116;--gr:#6b7280;--ln:rgba(14,17,22,.09);--moon:#0e1116;position:fixed;top:0;bottom:0;left:50%;width:var(--sw,100vw);margin-left:calc(var(--sw,100vw)/-2);z-index:10000;box-shadow:0 0 0 100vmax #000;clip-path:inset(0 -100vmax);background:var(--paper);display:flex;align-items:center;justify-content:center;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;transition:background-color .6s steps(6)}
+#splash{--paper:#f3f2ef;--ink:#0e1116;--gr:#6b7280;--ln:rgba(14,17,22,.09);--moon:#0e1116;position:fixed;top:0;bottom:0;left:50%;width:var(--sw,100vw);margin-left:calc(var(--sw,100vw)/-2);z-index:10000;background:var(--paper);display:flex;align-items:center;justify-content:center;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;transition:background-color .6s steps(6)}
 #splash.night{--paper:#120d1c;--ink:#f6efd9;--gr:#9a8fd4;--ln:rgba(154,143,212,.17);--moon:#ffcf4a}
-#splash .topo{position:absolute;inset:-4%;background:var(--ln);-webkit-mask:url(${A.topo}) center/cover no-repeat;mask:url(${A.topo}) center/cover no-repeat;opacity:0;transition:background-color .6s steps(6)}
-#splash.go .topo{animation:sptopo 3.9s ease-out both}
-@keyframes sptopo{0%{opacity:0;transform:scale(1.1) translate(1.5%,1%)}18%{opacity:1}100%{opacity:1;transform:scale(1) translate(0,0)}}
+#splash .topo{position:absolute;inset:-4%;background:var(--ln);-webkit-mask:url(${A.topo}) center/cover no-repeat;mask:url(${A.topo}) center/cover no-repeat;opacity:0;will-change:opacity}
+#splash.go .topo{animation:sptopo 1.2s ease-out both}
+@keyframes sptopo{0%{opacity:0}30%{opacity:1}100%{opacity:1}}
 #splash:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,transparent 40%,rgba(0,0,0,.18) 100%);pointer-events:none}
 #splash .grain{position:absolute;inset:0;pointer-events:none;opacity:.5;background:repeating-linear-gradient(180deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px)}
 #splash .lk{position:relative;width:calc(var(--sw,100vw)*.88);display:flex;flex-direction:column;gap:3.2%}
@@ -66,7 +67,7 @@ function splashStart(){
   document.body.appendChild(d);
   const fitW=()=>d.style.setProperty('--sw',Math.min(innerWidth,innerHeight*.62)+'px');fitW();addEventListener('resize',fitW);
   SPLASH_ON=true;
-  const K=.55;  // escala de tempo: abertura curta (~2s)
+  const K=1;  // escala de tempo (1 = ritmo normal, ~4s como logos de jogos mobile)
   let done=0,t0=0,night=0,FZ=null;try{const m=location.search.match(/[?&]t=([\d.]+)/);if(m)FZ=+m[1]}catch(e){}  // ?splash=1&t=1.5 congela num instante (para conferir o visual)
   // ---- som (sintetizado) ----
   let au=null,mg=null;
@@ -97,10 +98,14 @@ function splashStart(){
     if(FZ!==null){document.getAnimations().forEach(a=>{try{a.pause();a.currentTime=FZ*1000}catch(_){}});d.classList.toggle('night',FZ>=2.5);requestAnimationFrame(frame);return}
     const t=(performance.now()-t0)/1000;
     if(t>=2.5*K&&!night){night=1;d.classList.add('night');d.getAnimations({subtree:true}).forEach(x=>{try{x.playbackRate=1/K}catch(_){}})}
-    if(t>=3.75*K){done=1;splashEnd();return}
+    if(t>=4.0*K){done=1;splashEnd();return}
     requestAnimationFrame(frame);
   }
+  const pre=new Promise(r=>{try{const im=new Image();im.src=A.topo;(im.decode?im.decode():Promise.reject()).then(r,r)}catch(e){r()}});const lim=new Promise(r=>setTimeout(r,500));
+  const go0=()=>Promise.race([pre,lim]);
+  go0().then(()=>{
   if(au&&au.state==='suspended'){let ok=0;au.resume().then(()=>{if(!ok){ok=1;begin()}}).catch(()=>{});setTimeout(()=>{if(!ok){ok=1;au=null;begin()}},120)}
   else begin();
+  });
 }
 splashStart();

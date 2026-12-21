@@ -1111,6 +1111,7 @@ H.buy=k=>{const m=META[k],l=SAVE.meta[k]||0,c=m.cost[l];if(l>=m.max||SAVE.coins<
 /* ---------- botão voltar do Android ---------- */
 let backT=0;
 H.back=()=>{
+ if(SPLASH_ON){const d=document.getElementById('splash');if(d&&d.__skip)d.__skip();return true}
  if(typeof LOADING!=='undefined'&&LOADING)return true;
  if(GK==='adv'&&A){if(mode==='dialog'){dlgNext();return true}if(mode==='map'){closeMap();return true}if(mode==='play'){H.advPause();return true}if(mode==='pause'){if(screen==='advinv'||screen==='options'||screen==='advquit'){H.advPause2();return true}H.advResume();return true}if(mode==='over'){H.adv();return true}return true}
  if(mode==='play'){togglePause();return true}
@@ -1125,7 +1126,8 @@ H.back=()=>{
 function resize(){const w=Math.min(innerWidth,innerHeight*.62);VH=clamp(Math.round(VW*innerHeight/w),300,520);cv.width=VW;cv.height=VH;$('stage').style.width=w+'px';ctx.imageSmoothingEnabled=false;makeNight();if(SPT.length)for(const p of SPT){p.x=rnd(0,VW);p.y=rnd(0,VH)}}
 addEventListener('resize',resize);
 H._dbg=()=>({get P(){return P},get E(){return E},get O(){return O},get T(){return T},set T(v){T=v},get lvl(){return lvl},get mode(){return mode},get weapons(){return weapons},get passives(){return passives},get kills(){return kills},get arena(){return arena},get PK(){return PK},spawnE,fire,recompute,update,openChoices,genChoices,endRun,drop:(k)=>drop(k,P.x+20,P.y),set freeze(v){freezeT=v},get endless(){return endless},newRun,STAGES,dailyCfg,SAVE,CH,BOSS,EN,WD,startArena,heroOpen,set bot(f){BOT=f},get PROFS(){return PROFS},get stage(){return stage},collideDecor,cellDecor,needFor,get won(){return won},get pendLv(){return pendLv},draw,get A(){return A},AIN,advUse,advPotion,advArt,interactables,objTarget,advStartMission,genLevel,advSave,advStats,rollItem,MISSIONS,advFinish,advUpdate,advDraw,get GK(){return GK},get screen(){return screen},r3Draw:(a,b)=>r3Draw(a,b),get R3(){return R3},advHurt:(...a)=>advHurt(...a)});
-loadArt().then(()=>{$('ldtxt').textContent='Preparando o mundo…';setTimeout(()=>{buildArt();buildHud();applyOpts();resize();H.menu();requestAnimationFrame(loop);const l=$('load');l.classList.add('out');setTimeout(()=>l.remove(),450)},30)});
+/*SPLASH*/
+SPLASH_P.then(()=>loadArt()).then(()=>{$('ldtxt').textContent='Preparando o mundo…';setTimeout(()=>{buildArt();buildHud();applyOpts();resize();H.menu();requestAnimationFrame(loop);const l=$('load');l.classList.add('out');setTimeout(()=>l.remove(),450)},30)});
 }
 </script>
 </body>

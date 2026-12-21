@@ -33,6 +33,7 @@ Arte, música e efeitos sonoros: **Ninja Adventure**, de Pixel-boy e AAA, licen�
 | --- | --- |
 | `game/` | O jogo pronto. É daqui que o app baixa as atualizações. |
 | `src/game.html` | O código do jogo (edite aqui). |
+| `src/splash.js`, `src/splash_art.js` | Abertura da F4RS1DE // 0: a logo vetorizada (gerada por `tools/make_splash_art.py` a partir do PNG da logo) é carimbada sobre o mapa topográfico e a noite cai com o sino. Toque ou voltar pula; não aparece em testes automáticos, salvo com `?splash=1`. |
 | `src/i18n.js`, `tools/i18n_*.txt` | Troca de idioma e as traduções (inglês e espanhol). |
 | `src/adv_*.js`, `src/adv3d.js` | O modo Aventura (dados, gerador de masmorras, jogo, sons, mundo 3D e telas). Entram no jogo pelo `tools/build.py`. |
 | `build/three.iife.js` | three.js 0.187 reduzido (gerado de `tools/three-entry.js` com esbuild). |
